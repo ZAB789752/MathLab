@@ -1,0 +1,54 @@
+{
+  "chem-2023-JS.pdf": {
+    "url": "https://www.jszs.com/uploads/file/202312/05/1701770432229120.pdf",
+    "sha256": "1a725fd0878ccb6602220f4a260d46a28d26cdb0b21974a4128b3a80e21d490e"
+  },
+  "chem-2024-GD.pdf": {
+    "url": "https://down.jiaoyuwu.com/m00/c7/8e/5496111084dc92930dc4ac7cb1842b3c.pdf",
+    "sha256": "0e78db6190d16142f0c669bb98cc4d9feff988262792c96f95d004a203b270fe"
+  },
+  "chem-2024-JS.pdf": {
+    "url": "https://www.jszs.com/uploads/file/202409/25/1727253941610993.pdf",
+    "sha256": "30d1461eb6e56d4c4392e2cbd9fbf894b8245a9197b15b6bb274bd0eb0ff08f2"
+  },
+  "chem-2024-ZJ.pdf": {
+    "url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202406/20240627071709_r29VtY.pdf",
+    "sha256": "1c478bde70c214312b4ebdedda515a54c7d08867c9a7140633733a6fe9c5c200"
+  },
+  "chem-2025-GD.pdf": {
+    "url": "https://cdn.gaokzx.com/zixunzhan/17503827522452025%E5%B9%BF%E4%B8%9C%E9%AB%98%E8%80%83%E7%9C%9F%E9%A2%98%E5%8C%96%E5%AD%A6%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf",
+    "sha256": "fcb277af8e8275d23e2180ac4395b0b431991aafa9a147c8891d1751f4d924be"
+  },
+  "chem-2025-HB.pdf": {
+    "url": "https://img.gaokaozhitongche.com/resource/pdf/paper/202510/20251029065741_pEzBRf.pdf",
+    "sha256": "594e7b50c53a62f87aff6557f6dc2eb51073e39f4fbc4ac2a67e5a47fe74442e"
+  },
+  "math-2023-I-archive.pdf": {
+    "url": "https://raw.githubusercontent.com/deekur/gaokaomath/main/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2023/2023%E6%96%B0%E9%AB%98%E8%80%831%28%E5%B1%B1%E4%B8%9C%2C%E5%B9%BF%E4%B8%9C%2C%E6%B9%96%E5%8D%97%2C%E6%B9%96%E5%8C%97%2C%E6%B2%B3%E5%8C%97%2C%E6%B1%9F%E8%8B%8F%2C%E7%A6%8F%E5%BB%BA%2C%E6%B5%99%E6%B1%9F%29.pdf",
+    "sha256": "539fdfed21ac6143357f84bf839966cdd88fb7fa162b4c4caa95f0ec4579e376"
+  },
+  "math-2023-I.pdf": {
+    "url": "https://m.jszs.com/uploads/file/202312/05/1701770434952811.pdf",
+    "sha256": "cdc20e84d6bbbba33dc81e0269288fc388534832fbe7e01bffc70bcfb5ba89a7"
+  },
+  "math-2024-I.pdf": {
+    "url": "https://www.jszs.com/uploads/file/202409/25/1727253896333232.pdf",
+    "sha256": "a93e2956097336e72a870d08589a9031361ca2b954842ef4cea03db3d33e6d19"
+  },
+  "math-2024-II.pdf": {
+    "url": "https://down.jiaoyuwu.com/m00/cd/6b/884f6e094ac6f1218d291321da61aca2.pdf",
+    "sha256": "d5968de09cc37acf537d01e65b38543bf8c15522be1917dbc7083e500bd62d10"
+  },
+  "math-2025-I-archive.pdf": {
+    "url": "https://raw.githubusercontent.com/deekur/gaokaomath/main/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2025/2025%E5%85%A8%E5%9B%BD1%28%E5%B1%B1%E4%B8%9C%2C%E5%B9%BF%E4%B8%9C%2C%E6%B9%96%E5%8D%97%2C%E6%B9%96%E5%8C%97%2C%E6%B2%B3%E5%8C%97%2C%E6%B1%9F%E8%8B%8F%2C%E7%A6%8F%E5%BB%BA%2C%E6%B5%99%E6%B1%9F%2C%E6%B2%B3%E5%8D%97%2C%E6%B1%9F%E8%A5%BF%2C%E5%AE%89%E5%BE%BD%29.pdf",
+    "sha256": "18ce88691a7fb8770dafc5152b54c1fecc1a4f9fcaa376a6d81db375ac171924"
+  },
+  "math-2025-I.pdf": {
+    "url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202506/20250608092719_BNLTo2.pdf",
+    "sha256": "d3a7256ac76ae703b1fb5cf9bc408a2b0323913495ab30211c50817e3079a774"
+  },
+  "math-2026-I-archive.pdf": {
+    "url": "https://raw.githubusercontent.com/deekur/gaokaomath/main/%E6%99%AE%E9%80%9A%E9%AB%98%E8%80%83/2026/2026%E5%85%A8%E5%9B%BD1%28%E5%B1%B1%E4%B8%9C%2C%E5%B9%BF%E4%B8%9C%2C%E6%B9%96%E5%8D%97%2C%E6%B9%96%E5%8C%97%2C%E6%B2%B3%E5%8C%97%2C%E6%B1%9F%E8%8B%8F%2C%E7%A6%8F%E5%BB%BA%2C%E6%B5%99%E6%B1%9F%2C%E6%B2%B3%E5%8D%97%2C%E6%B1%9F%E8%A5%BF%2C%E5%AE%89%E5%BE%BD%29.pdf",
+    "sha256": "8ae89e98efd53e12f0860729dca64ca9b2de57b644b0402e55279197d0c57a47"
+  }
+}

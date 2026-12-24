@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathLab · 理科互动试卷 Agent</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<style>
+:root{--bg:#f4f6fb;--paper:#fff;--ink:#1d2940;--muted:#66748a;--line:#e1e6ef;--brand:#335cdb;--teal:#07968c;--nav:#16233d;--shadow:0 12px 30px #283e7210}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Noto Sans CJK SC",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;background:#e9eefb;color:#25438f;padding:9px 14px;font-weight:650}button:hover{filter:brightness(.97)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #89a6ff;outline-offset:3px}button:disabled{opacity:.55;cursor:not-allowed}.primary{background:var(--brand);color:white}.layout{display:grid;grid-template-columns:255px minmax(0,1fr);min-height:100vh}.side{background:var(--nav);color:#e9efff;padding:26px 18px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:14px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:23px;letter-spacing:-.7px}.brandmark{background:#5277ee;border-radius:13px;width:42px;height:42px;display:grid;place-items:center;font-size:24px}.small{font-size:12px;color:var(--muted)}.side .small{color:#a7b5d2}.side h2{font-size:12px;letter-spacing:1px;color:#a6b5d4;margin:22px 4px 0}.side button{background:#233450;color:#e9efff;text-align:left}.side button.primary{background:#5277ee;color:white}.navbtn{width:100%;margin-bottom:5px;display:flex;align-items:center;gap:8px;font-size:14px}.navbtn.active{background:#435d9e;color:white}.navbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.navbtn b{border-radius:8px;background:#ffffff1a;min-width:30px;text-align:center;padding:2px}.sidefoot{margin-top:auto;color:#a7b5d2;font-size:12px;border-top:1px solid #ffffff20;padding-top:16px}.main{min-width:0}.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 28px;background:#f9faffef;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);min-height:68px}.topbar h1{font-size:18px;margin:0}.badge{display:inline-flex;align-items:center;gap:6px;border-radius:100px;padding:4px 10px;font-size:11px;background:#e8efff;color:#304d9d;font-weight:650;white-space:nowrap}.badge.ok{background:#e5f7f3;color:#08776b}.badge.warn{background:#fff3dc;color:#9c5e0c}.top-right{display:flex;gap:8px;align-items:center}.content{max-width:980px;margin:auto;padding:28px 34px 130px}.intro{background:linear-gradient(130deg,#1d335b,#294d9e);padding:24px 28px;color:white;border-radius:20px;box-shadow:var(--shadow);margin-bottom:20px;position:relative;overflow:hidden}.intro:after{content:"";position:absolute;right:-60px;top:-95px;border:1px solid #ffffff33;border-radius:100%;width:260px;height:260px;pointer-events:none;box-shadow:0 0 0 37px #ffffff0b,0 0 0 76px #ffffff0a}.intro .tag{font-size:12px;letter-spacing:2px;color:#bcd1ff}.intro h2{font-size:26px;line-height:1.3;margin:10px 0}.intro p{max-width:600px;color:#e1eaff;margin:5px 0 0}.paper-msg{display:flex;justify-content:flex-end;margin:25px 0}.userbubble{background:#355fda;color:white;border-radius:17px 17px 4px 17px;padding:12px 17px;max-width:90%;overflow-wrap:anywhere}.assistant-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#516080;margin:10px 0}.avatar{display:grid;place-items:center;background:var(--brand);color:#fff;border-radius:8px;width:26px;height:26px;font-size:15px}.question{scroll-margin:88px;margin:0 0 34px}.question-head{display:flex;gap:10px;justify-content:space-between;align-items:start}.question-head h2{margin:0;font-size:20px;line-height:1.35}.number{font-weight:750;color:#3159d4;font-size:12px;letter-spacing:1.4px;margin-bottom:5px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;margin:16px 0;background:#f5f7fc;border-left:3px solid #5374e0;border-radius:4px 10px 10px 4px;padding:12px 16px}.widget{border:1px solid #dfe5f0;border-radius:14px;overflow:hidden;margin:16px 0;background:#fff}.widget-head{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border-bottom:1px solid #e6ebf4;background:#f8faff;font-size:13px;color:#46567a;font-weight:700}.widget-inner{padding:14px;display:grid;grid-template-columns:1.7fr 1fr;gap:15px;align-items:center}.graph{background:#f8faff;border-radius:10px;overflow:hidden;min-width:0;border:1px solid #edf0f7}.graph svg{display:block;width:100%;height:auto}.controls{min-width:0}.controls label{color:#4d5e78;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:6px}.control-val{font-size:20px;color:#2e53c8;font-weight:800;white-space:nowrap}.controls input{width:100%;accent-color:var(--brand);margin:14px 0}.readout{display:grid;gap:7px}.metric{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:8px;background:#edf3ff;padding:7px 10px;font-size:12px;color:#40537e}.metric strong{font-size:16px;color:#254bbd;white-space:nowrap}.metric:last-child{background:#e7f7f4;color:#277a71}.metric:last-child strong{color:#087d70}.widget-note{font-size:12px;color:#6b7890;margin:9px 0 0;line-height:1.5}.widget-actions{display:flex;justify-content:flex-end;padding:0 14px 12px}.widget-actions button{font-size:12px;padding:6px 12px}.reveal{margin-top:10px;border:1px solid var(--line);border-radius:11px;padding:10px 13px}.reveal summary{font-weight:650;color:#354b87;cursor:pointer}.reveal p{margin:9px 0}.reveal ol{margin:8px 0;padding-left:22px}.answer{padding:10px 12px;background:#e9f8f1;border-radius:9px;color:#17694e;font-weight:650}.subtext{font-size:12px;color:var(--muted);margin:8px 0}.qfoot{display:flex;justify-content:flex-end;margin-top:12px}.qfoot button{font-size:12px}.warning{padding:12px 15px;background:#fff5e3;border:1px solid #f1dfb8;margin:15px 0;border-radius:11px;color:#82531b;white-space:pre-wrap;font-size:13px}.followups{display:flex;flex-direction:column;gap:10px;margin-top:14px}.followups .ask{align-self:flex-end;background:#e6eeff;padding:10px 13px;border-radius:12px;white-space:pre-wrap;max-width:90%;overflow-wrap:anywhere}.followups .reply{align-self:flex-start;border-radius:12px;background:#f3f5fa;padding:12px 13px;white-space:pre-wrap;max-width:100%;overflow-wrap:anywhere}.composer{position:fixed;bottom:0;left:255px;right:0;background:#f5f7fbef;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 20px;z-index:6}.composer-inner{max-width:895px;margin:auto;display:flex;align-items:center;gap:9px}.composer input{width:100%;padding:13px 15px;border:1px solid #dce3f0;border-radius:12px;background:white;min-width:0}.composer .small{max-width:895px;margin:4px auto 0}.mobile-nav{display:none}.hidden{display:none!important}.loader{padding:12px 16px;background:#edf3ff;border-radius:10px;margin:15px 0}.demo-link{color:#8aa7ff;font-size:13px;display:block;padding:4px 2px;text-decoration:none}.source{font-size:12px;color:var(--muted)}@media(max-width:850px){.layout{grid-template-columns:200px minmax(0,1fr)}.composer{left:200px}.content{padding:22px 23px 130px}.side{padding:20px 12px}.widget-inner{grid-template-columns:1fr}.graph svg{max-height:300px}}@media(max-width:630px){html{scroll-padding-top:120px}.layout{display:block}.side{display:none}.topbar{padding:12px 14px;min-height:56px}.topbar h1{font-size:15px;max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top-right .badge{font-size:10px}.top-right button{padding:6px 9px;font-size:12px}.mobile-nav{display:flex;position:sticky;top:56px;z-index:4;background:#f4f6fb;border-bottom:1px solid var(--line);padding:8px 12px;gap:7px;overflow:auto}.mobile-nav button{flex-shrink:0;padding:7px 12px;font-size:12px}.mobile-nav button.active{background:var(--brand);color:white}.content{padding:14px 12px 120px}.intro{padding:20px}.intro h2{font-size:22px}.card{padding:15px;border-radius:15px}.question{scroll-margin:125px}.question-head h2{font-size:18px}.question-head .badge{font-size:10px;padding:3px 7px}.widget-inner{padding:10px;gap:10px}.readout{grid-template-columns:1fr 1fr;gap:5px}.metric{padding:6px;font-size:11px}.metric strong{font-size:14px}.composer{left:0;padding:9px 10px}.composer-inner{gap:6px}.composer input{padding:10px;font-size:14px}.composer button{padding:10px;font-size:13px}.composer .small{font-size:10px}.top-right{gap:4px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.subject-nav{display:flex;gap:8px;align-items:center;margin:0 0 16px}.subject-nav button{flex:1;background:#e4e9f4;color:#415476;border:1px solid #d5deed}.subject-nav button.active{background:#315cdb;color:white;border-color:#315cdb}.subject-nav button[data-subject="chemistry"].active{background:#0b857b;border-color:#0b857b}.chem-range{margin-bottom:6px}.chem-select{margin-bottom:8px}.chem-select select{background:white;border:1px solid #d8e1ef;border-radius:8px;padding:5px 8px;color:#243b63;font:inherit}.chem-widget .metric strong{font-size:14px}.chem-widget .control-val{font-size:16px}.chem-widget .widget-inner{align-items:start}@media(max-width:630px){.subject-nav{margin-bottom:10px}.subject-nav button{font-size:14px}.chem-widget .metric strong{font-size:12px}}
+
+.model-panel{border:1px solid var(--line);border-radius:14px;background:white;padding:13px 15px;margin-bottom:16px;box-shadow:0 6px 18px #283e720c}.model-panel summary{cursor:pointer;color:#304d9d;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}.model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.model-grid label{font-size:12px;font-weight:700;color:#4e607d;display:flex;flex-direction:column;gap:4px;min-width:0}.model-grid input,.model-grid select,.correction textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;color:var(--ink);background:#f9fbff}.model-grid .wide{grid-column:1/-1}.model-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.model-actions p{margin:0}.source-page{max-width:100%;display:block;border:1px solid var(--line);border-radius:8px;margin:6px auto 15px}.correction textarea{resize:vertical;min-height:100px;margin:10px 0}.correction button{font-size:13px}.model-summary{font-size:12px;color:#66748a;font-weight:500;overflow-wrap:anywhere}.model-actions button{flex-shrink:0}@media(max-width:630px){.top-right #mode{display:none}.model-grid{grid-template-columns:1fr}.model-panel{padding:10px 12px}.model-panel summary{font-size:14px}.model-actions{align-items:flex-start}.source-page{max-height:680px;object-fit:contain}}
+
+.formula-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}.formula-text .katex{font-size:1.03em}.formula-text .katex-display{overflow-x:auto;overflow-y:hidden;margin:.6em 0;max-width:100%}.formula-text .katex-display>.katex{white-space:normal}.formula-text li{margin:.5em 0}.paper-meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.paper-meta .badge{white-space:normal}.question-head .badge{flex-shrink:0}.source-page{max-width:100%;border:1px solid var(--line);border-radius:8px}.model-summary{font-variant-numeric:tabular-nums}.intro .tag{font-weight:750}.focusvalues{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.focusvalues span{background:#edf3ff;color:#37547c;font-size:12px;border-radius:8px;padding:4px 8px}
+/* Motion is decorative only: no shake, no scroll-jacking. */
+button{transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
+button:hover:not(:disabled){box-shadow:0 3px 12px #315cdb1c;transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(0)}
+.hero-cta{margin-top:16px;background:#ffffff20;color:white;border:1px solid #ffffff50;position:relative;z-index:1}
+.hero-cta span{margin-left:8px}.hero-wave{position:absolute;right:0;bottom:0;width:34%;min-width:160px;opacity:.5;pointer-events:none}
+.hero-wave path{fill:none;stroke:#9db7ff;stroke-width:1.7;stroke-dasharray:400;stroke-dashoffset:0;animation:draw-wave 1.4s ease both}
+.hero-wave path:nth-child(2){stroke:#5a9eea;animation-delay:.15s}.hero-wave circle{fill:#fff;animation:appear .5s .8s both}
+.intro p,.intro h2,.intro .tag{position:relative;z-index:1}.intro{background:linear-gradient(125deg,#162d56,#254ea3 75%,#23759e)}
+.question .card{animation:rise .36s ease both}.log-tabs{padding:10px 12px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.log-tabs button{font-size:12px;padding:7px 10px}.log-tabs button.active{background:#315cdb;color:white}
+.log-widget .widget-inner{grid-template-columns:1.55fr 1fr;align-items:start}.log-widget .control-val{font-size:17px}
+.log-widget input{margin:8px 0}.log-widget .metric strong{font-size:14px}.log-actions{gap:7px;flex-wrap:wrap}
+.log-widget .metric.invalid{background:#fff1e0;color:#a35b16}.log-widget .metric.invalid strong{color:#a35b16}.log-actions button{background:#e8efff}.log-actions button:nth-child(3){background:#dcf4ee;color:#08776b}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes draw-wave{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}@keyframes appear{from{opacity:0}to{opacity:1}}
+@media(max-width:850px){.log-widget .widget-inner{grid-template-columns:1fr}}
+@media(max-width:630px){.hero-wave{opacity:.23}.top-right #exportTop{white-space:nowrap}.topbar h1{max-width:48vw}.log-widget .metric strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.export-mode #uploadTop,.export-mode #uploadSide,.export-mode #demoSide,.export-mode #challengeSide,.export-mode #challengeHero,.export-mode #sampleLink,.export-mode .subject-nav,.export-mode #visionTop,.export-mode .side>label{display:none!important}.export-mode #chatInput,.export-mode #send{display:none!important}.export-mode .qfoot{display:none}
+</style>
+</head>
+<body>
+<div class="layout"><aside class="side"><div class="brand"><div class="brandmark">∿</div><div>MathLab<div class="small">理科互动试卷 Agent</div></div></div><button id="uploadSide" class="primary">＋ 导入试卷</button><button id="demoSide">⌘ 打开示例卷</button><button id="challengeSide">✦ 压轴函数挑战</button><a class="demo-link" href="/example.docx" id="sampleLink">↓ 下载测试用数学试卷</a><label class="small"><input type="checkbox" id="vision"> 多模态直接解题（自动用于 DeepSeek / Qwen）</label><h2>试卷题目 · INDEX</h2><nav id="nav"></nav><div class="sidefoot">本地工作台 · 原型 v0.4.3<br>图形是可计算组件，不执行 AI 生成的任意代码。</div></aside>
+<main class="main"><header class="topbar"><h1 id="paperTitle">MathLab</h1><div class="top-right"><span id="mode" class="badge">离线示例</span><button id="visionTop" class="hidden" aria-pressed="false">识图关</button><button id="exportTop" title="保存当前题目和交互图形为独立 HTML">导出 HTML</button><button id="uploadTop">上传试卷</button></div></header><nav id="mobileNav" class="mobile-nav"></nav><div class="content">
+<nav class="subject-nav" aria-label="学科"><button data-subject="math" id="mathTab" class="active">∑ 数学</button><button data-subject="chemistry" id="chemTab">⚗ 化学</button></nav><section class="intro"><span class="tag">MATH LAB / 01</span><h2 id="introTitle">让一道题，变成一个实验。</h2><p id="introText">沿着原试卷题号学习。先动手操作图形，再打开提示和推导。每个交互组件都出现在 AI 对话里，不需要跳转到另一个页面。</p><button id="challengeHero" class="hero-cta">试试高考压轴函数 <span>↗</span></button><svg class="hero-wave" viewBox="0 0 280 140" aria-hidden="true"><path d="M0 102 C70 102 73 35 140 70 S210 112 280 22"/><path d="M0 120 C70 120 90 55 140 85 S210 125 280 40"/><circle cx="140" cy="70" r="5"/></svg></section>
+<details class="model-panel" id="modelPanel"><summary>⚙ 模型供应商 <span id="modelSummary" class="model-summary">离线 / 本机配置</span></summary><div class="model-grid"><label>选择供应商<select id="providerSelect"><option value="server">现有 .env / 离线示例</option><option value="deepseek">DeepSeek · Flash 视觉</option><option value="bailian_deepseek">千问AI平台 · DeepSeek V4.1 Flash</option><option value="qwen">Qwen · Qwen3-VL-Plus</option><option value="offline">仅离线，不调用 API</option></select></label><label id="keyRow" class="hidden">API Key<input id="providerKey" type="password" autocomplete="off" placeholder="只存于当前页面内存"></label><label id="baseRow" class="wide hidden">百炼控制台 Base URL<input id="providerBase" type="url" autocomplete="off" placeholder="https://你的工作区.cn-beijing.maas.aliyuncs.com/compatible-mode/v1" maxlength="250"></label><label class="wide">可选：仅解析 PDF / Word 指定页码（如 1-8，留空整卷）<input id="pageRange" type="text" placeholder="1-8" maxlength="20" autocomplete="off"></label><p class="subtext wide" id="providerHint">图像会通过你选择的模型供应商进行直接解析，可能产生费用，不上传给 MathLab 公共服务器。</p></div><div class="model-actions"><p class="small" id="providerStatus" role="status">不会在浏览器持久化密钥。每次导入/追问才发起模型请求。</p><button id="applyProvider" class="primary" type="button">应用选择</button></div></details><div id="alert" role="status"></div><div id="thread"></div>
+</div></main></div>
+<form class="composer" id="chatForm"><div class="composer-inner"><span class="badge" id="target">第1题</span><input id="chatInput" autocomplete="off" placeholder="针对当前题目继续追问…" maxlength="2000"><button class="primary" id="send" type="submit">发送 ↑</button></div><div class="small" id="chatNote">离线示例：可展开提示和分步解析；配置模型后可继续追问。</div></form>
+<input type="file" id="file" class="hidden" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg">
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script>
+const SAMPLE = {
+  "title":"高中数学 · 互动示例卷",
+  "warnings":[],
+  "questions":[
+    {"id":"1","number":"1","title":"椭圆的焦点距离","prompt":"已知椭圆 x²/25 + y²/16 = 1，两个焦点为 F1、F2。P 是椭圆上的动点，求 PF1 + PF2。","source":"自编示例","hint":"先观察两条线段的长度怎样此消彼长。椭圆定义告诉你什么量不变？","steps":["由标准方程得到长半轴 a=5，短半轴 b=4。","由 c²=a²−b²，得到 c=3，所以 F1=(−3,0)，F2=(3,0)。","椭圆上任一点到两焦点的距离之和等于长轴长 2a。"],"answer":"PF1 + PF2 = 2a = 10。","widget":{"type":"ellipse","params":{"a":5,"b":4}},"status":"verified"},
+    {"id":"2","number":"2","title":"二次函数的最小值","prompt":"已知 f(x)=x²−4x+3，求函数的最小值及取得最小值时的 x。","source":"自编示例","hint":"滑动 x 观察点怎样经过曲线最低处，再试试配方法。","steps":["配方：x²−4x+3=(x−2)²−1。","平方项 (x−2)² ≥ 0。","当且仅当 x=2 时平方项为 0。"],"answer":"最小值为 −1，在 x=2 时取得。","widget":{"type":"quadratic","params":{"a":1,"b":-4,"c":3,"x":2}},"status":"verified"},
+    {"id":"3","number":"3","title":"抛物线上的切线","prompt":"已知抛物线 y=x²/4，求曲线在 x=2 处的切线方程。","source":"自编示例","hint":"移动切点，观察斜率变化。切线的斜率等于该处导数。","steps":["求导：y′=x/2。","当 x=2 时，y=1，斜率 m=1。","代入点斜式：y−1=1·(x−2)。"],"answer":"切线方程为 y=x−1。","widget":{"type":"parabola_tangent","params":{"p":2,"x":2}},"status":"verified"},
+    {"id":"4","number":"4","title":"圆的弦长","prompt":"圆 x²+y²=25 被直线 y=3 所截，求弦长。","source":"自编示例","hint":"从圆心到弦作垂线，半径、垂线与半弦组成直角三角形。","steps":["圆半径 r=5，圆心到直线 y=3 的距离 d=3。","由勾股定理，半弦长 √(r²−d²)=√(25−9)=4。","弦长等于半弦长的两倍。"],"answer":"弦长为 8。","widget":{"type":"circle_chord","params":{"r":5,"k":3}},"status":"verified"},
+    {"id":"5","number":"5","title":"二项分布的概率","prompt":"独立抛掷一枚均匀硬币5次，求恰有2次正面朝上的概率。","source":"自编示例","hint":"先决定哪两次为正面，再计算一种具体排列出现的概率。","steps":["设 X 为5次试验中正面次数，每次成功概率 p=1/2。","X 服从 B(5, 1/2)。恰有2次成功的排列数为 C(5,2)=10。","P(X=2)=10×(1/2)²×(1/2)³=10/32。"],"answer":"P(X=2)=5/16=0.3125。","widget":{"type":"binomial","params":{"n":5,"p":0.5,"k":2}},"status":"verified"}
+  ]
+}
+;
+const CHALLENGE = {"title": "2024 新高考Ⅰ卷 · 压轴函数挑战", "warnings": ["真题题意转述、人工校算的离线交互示例；不是实时模型回包。"], "questions": [{"id": "18", "number": "18", "title": "压轴函数 · 导数、对称与参数范围", "prompt": "已知函数 \\(f(x)=\\ln\\frac{x}{2-x}+ax+b(x-1)^3\\)，定义域为 \\((0,2)\\)。\n（1）若 \\(b=0\\)，且 \\(f'(x)\\ge 0\\) 恒成立，求 \\(a\\) 的最小值；\n（2）证明函数图像中心对称；\n（3）若 \\(f(x)>-2\\) 当且仅当 \\(1<x<2\\)，求 \\(b\\) 的范围。", "source": "2024 新课标Ⅰ卷数学第18题 · 题意转述；离线人工校算示例", "hint": "令 \\(t=x-1\\)。注意 \\(f(1)=a\\)，以及对数项和三次项关于 \\(t=0\\) 都是奇函数。第三问先由连续性确定 \\(a=-2\\)，再观察导数在 \\(t=0\\) 附近的符号。", "steps": ["（1）\\(f'(x)=\\frac{2}{x(2-x)}+a+3b(x-1)^2\\)。当 \\(b=0\\)，因 \\(0<x(2-x)\\le1\\)，导数最小值为 \\(2+a\\)，故 \\(a\\ge-2\\)。", "（2）\\(f(1+t)+f(1-t)=2a\\)，因此图像关于 \\((1,a)\\) 中心对称。", "（3）由连续性及题意 \\(f(1)=-2\\)，所以 \\(a=-2\\)。令 \\(g(t)=f(1+t)+2=\\ln\\frac{1+t}{1-t}-2t+bt^3\\)，则 \\(g(0)=0\\)，且 \\(g\\) 为奇函数。", "对 \\(0<t<1\\)，\\(g'(t)=t^2\\left(\\frac{2}{1-t^2}+3b\\right)\\)。若 \\(b\\ge-\\frac23\\)，则 \\(g'(t)>0\\)，于是 \\(g(t)>0\\)，由奇性左半区间 \\(g(t)<0\\)。", "反之若 \\(b<-\\frac23\\)，括号在 \\(t=0\\) 附近为负，故充分小的正 \\(t\\) 有 \\(g'(t)<0\\)、\\(g(t)<0\\)，与题意矛盾。"], "answer": "（1）\\(a_{\\min}=-2\\)；（2）对称中心为 \\((1,a)\\)；（3）\\(b\\in[-\\frac23,+\\infty)\\)。", "widget": {"type": "log_symmetry", "params": {"a": -2, "b": 0, "x": 1.4}}, "status": "verified"}]};
+const CHEM_SAMPLE = {
+  "title": "高中化学 · 互动示例卷",
+  "subject": "chemistry",
+  "warnings": [
+    "本示例为自编教学题，参考高中化学常见知识模块，不代表真实高考卷。曲线和分子模型均为理想化课堂模型，不能代替实际实验。"
+  ],
+  "questions": [
+    {
+      "id": "1",
+      "number": "1",
+      "title": "反应原理 · 中和滴定曲线",
+      "prompt": "25℃下，在理想模型中，初始强一元酸溶液为20 mL、0.100 mol/L，与0.100 mol/L强一元碱进行中和。求加入10 mL时的pH、理论等当点对应的体积及pH。忽略活度和体积非加和等影响。",
+      "source": "自编 · 反应原理",
+      "hint": "先根据物质的量求剩余的 H⁺ 或 OH⁻，再除以总体积。观察曲线在哪一段变化最快。",
+      "steps": [
+        "初始酸的物质的量为0.100×0.020=0.00200 mol。",
+        "加入10 mL时，碱的物质的量为0.100×0.010=0.00100 mol，酸过量0.00100 mol，总体积0.030 L。",
+        "[H⁺]≈0.00100/0.030=0.0333 mol/L，因此 pH≈1.48。",
+        "理论等当点酸碱物质的量相等，碱体积为20 mL；在25℃的理想强酸强碱模型下 pH=7。"
+      ],
+      "answer": "加入10 mL时 pH≈1.48；理论等当点20 mL、pH=7。",
+      "widget": {
+        "type": "titration",
+        "params": {
+          "acid_ml": 20,
+          "acid_m": 0.1,
+          "base_m": 0.1
+        }
+      },
+      "status": "verified"
+    },
+    {
+      "id": "2",
+      "number": "2",
+      "title": "反应原理 · 化学平衡",
+      "prompt": "给定假想的理想可逆体系 A ⇌ B。在恒定条件下，平衡常数 K=[B]/[A]=4，且[A]+[B]=1.00 mol/L，求平衡时A、B的浓度。",
+      "source": "自编 · 化学平衡",
+      "hint": "K 给出两个平衡浓度的比值，不代表反应速率。利用总浓度守恒联立求解。",
+      "steps": [
+        "[B]=4[A]。",
+        "将其代入浓度守恒式：[A]+4[A]=1.00。",
+        "解得[A]=0.20 mol/L，[B]=0.80 mol/L。"
+      ],
+      "answer": "[A]=0.20 mol/L，[B]=0.80 mol/L。",
+      "widget": {
+        "type": "equilibrium",
+        "params": {
+          "total": 1,
+          "k": 4
+        }
+      },
+      "status": "verified"
+    },
+    {
+      "id": "3",
+      "number": "3",
+      "title": "物质结构 · 分子空间构型",
+      "prompt": "利用价层电子对互斥理论解释 H₂O 的空间构型。与 CO₂、CH₄ 比较，说明它们的分子构型和键角特征。",
+      "source": "自编 · 物质结构与性质",
+      "hint": "区分中心原子价层电子对的几何排列与实际分子构型。孤电子对影响键角。",
+      "steps": [
+        "H₂O中心氧原子有2对成键电子对和2对孤电子对，电子对近似四面体排列，分子结构为V形。",
+        "CO₂中心碳原子有两个成键方向，分子呈直线形，键角180°。",
+        "CH₄中心碳原子有四个成键方向，呈正四面体形，键角约109.5°。"
+      ],
+      "answer": "H₂O呈V形，典型键角约104.5°；CO₂呈直线形；CH₄呈正四面体形。",
+      "widget": {
+        "type": "molecule",
+        "params": {
+          "species": 1
+        }
+      },
+      "status": "verified"
+    },
+    {
+      "id": "4",
+      "number": "4",
+      "title": "基本化学用语 · 守恒与配平",
+      "prompt": "根据质量守恒配平下列反应方程式：Fe + O₂ → Fe₂O₃。要求给出最简整数化学计量数。",
+      "source": "自编 · 基本化学用语",
+      "hint": "先让两侧氧原子数相等（2和3的最小公倍数为6），再平衡铁原子数。不要改化学式的下标。",
+      "steps": [
+        "氧气分子含2个氧原子，Fe₂O₃含3个氧原子。",
+        "使两边各有6个氧原子，O₂与Fe₂O₃的系数分别为3、2。",
+        "生成物侧有2×2=4个铁原子，因此Fe的系数为4。"
+      ],
+      "answer": "4Fe + 3O₂ → 2Fe₂O₃。",
+      "widget": {
+        "type": "balance_oxide",
+        "params": {
+          "metal": 0
+        }
+      },
+      "status": "verified"
+    },
+    {
+      "id": "5",
+      "number": "5",
+      "title": "工艺流程 · 物质去向",
+      "prompt": "某虚构分离流程中，原料由不溶固体X、溶解的非挥发性溶质Y与溶剂组成。经过固液分离和溶剂分离两个步骤，分析各物流的主要成分与每一步目的。忽略损失。",
+      "source": "自编 · 工艺流程",
+      "hint": "先追踪X和Y分别处在哪个相，再沿流程节点判断物流去向。",
+      "steps": [
+        "X为不溶固体，在固液分离节点进入固体支路。",
+        "Y原先溶于液体，因此保留在液相支路。",
+        "在理想化溶剂分离节点，挥发性溶剂进入另一支路，非挥发的Y保留。"
+      ],
+      "answer": "第一个节点分离不溶X与含Y液相；第二个节点分离溶剂与非挥发性Y。",
+      "widget": {
+        "type": "separation_flow",
+        "params": {
+          "scenario": 0
+        }
+      },
+      "status": "verified"
+    },
+    {
+      "id": "6",
+      "number": "6",
+      "title": "有机化学 · 官能团识别",
+      "prompt": "比较乙醇CH₃CH₂OH、乙酸CH₃COOH和乙酸乙酯CH₃COOCH₂CH₃的结构简式，分别指出主要官能团。",
+      "source": "自编 · 有机化学基础",
+      "hint": "观察碳骨架中含氧部分的连接方式。区别羟基、羧基和酯基。",
+      "steps": [
+        "乙醇的末端为—OH，是醇羟基。",
+        "乙酸的末端为—COOH，是羧基。",
+        "乙酸乙酯的C(=O)—O连接在两个有机基团之间，是酯基。"
+      ],
+      "answer": "乙醇：羟基；乙酸：羧基；乙酸乙酯：酯基。",
+      "widget": {
+        "type": "functional_group",
+        "params": {
+          "species": 2
+        }
+      },
+      "status": "verified"
+    },
+    {
+      "id": "7",
+      "number": "7",
+      "title": "数据与实验探究 · 速率分析",
+      "prompt": "某假想反应中，反应物A浓度在0、1、2、3 min分别为2.00、1.20、0.72、0.432 mol/L。比较三个1 min时间间隔内A的平均消耗速率，并说明能否仅凭这些数据判定反应机理。",
+      "source": "自编 · 实验数据分析",
+      "hint": "平均消耗速率为浓度减少量除以时间。数据可以支持速率趋势，但不等于证明微观机理。",
+      "steps": [
+        "0—1 min：平均速率=(2.00−1.20)/1=0.80 mol/(L·min)。",
+        "1—2 min：平均速率=(1.20−0.72)/1=0.48 mol/(L·min)。",
+        "2—3 min：平均速率=(0.72−0.432)/1=0.288 mol/(L·min)。",
+        "该数据支持平均消耗速率逐段减小；不能仅凭几个浓度点唯一确定微观反应机理。"
+      ],
+      "answer": "三个平均速率依次为0.80、0.48、0.288 mol/(L·min)，现有数据不足以确定反应机理。",
+      "widget": {
+        "type": "kinetics_data",
+        "params": {
+          "c0": 2,
+          "ratio": 0.6,
+          "intervals": 3
+        }
+      },
+      "status": "verified"
+    }
+  ]
+};
+const $=id=>document.getElementById(id);
+const mk=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a};
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const fmt=x=>Number.isFinite(x)?(Math.abs(x)<.00001?0:x).toFixed(2):"—";
+let providerResponded=false;
+let providerConfig={provider:"server",api_key:"",api_base:""},envStatus={configured:false,vision:false,model:null};
+let state=structuredClone(SAMPLE), active="1", configured=false, vision=false, history={}, busy=false, subject="math"; const paperCache={math:structuredClone(SAMPLE),chemistry:structuredClone(CHEM_SAMPLE)}, histories={math:{},chemistry:{}};
+const specs={log_symmetry:{a:[-5,3],b:[-3,3],x:[.02,1.98]},ellipse:{a:[1,30],b:[.25,30]},quadratic:{a:[-5,5],b:[-30,30],c:[-50,50],x:[-50,50]},parabola_tangent:{p:[.1,10],x:[-40,40]},circle_chord:{r:[.5,30],k:[-30,30]},binomial:{n:[1,12],p:[0,1],k:[0,12]},titration:{acid_ml:[5,100],acid_m:[.01,.2],base_m:[.01,.2]},equilibrium:{total:[.1,5],k:[.1,10]},molecule:{species:[0,2]},balance_oxide:{metal:[0,1]},separation_flow:{scenario:[0,0]},functional_group:{species:[0,2]},kinetics_data:{c0:[.1,5],ratio:[.2,.95],intervals:[2,6]}};
+function checked(w){if(!w||!specs[w.type]||!w.params)return null;const p={};for(const [k,[a,b]] of Object.entries(specs[w.type])){const v=w.params[k];if(typeof v!=="number"||!Number.isFinite(v)||v<a||v>b)return null;p[k]=v}if(w.type==="ellipse"&&p.b>=p.a||w.type==="quadratic"&&(Math.abs(p.a)<.1||Math.abs(p.b/(2*p.a))>100)||w.type==="circle_chord"&&Math.abs(p.k)>p.r||w.type==="binomial"&&(!Number.isInteger(p.n)||!Number.isInteger(p.k)||p.k>p.n))return null;if(w.type==="molecule"&&!Number.isInteger(p.species)||w.type==="balance_oxide"&&!Number.isInteger(p.metal)||w.type==="functional_group"&&!Number.isInteger(p.species)||w.type==="separation_flow"&&!Number.isInteger(p.scenario)||w.type==="kinetics_data"&&!Number.isInteger(p.intervals))return null;return {type:w.type,params:p}}
+function showAlert(message,kind="warning"){const a=$("alert");a.replaceChildren();if(message)a.append(mk("div",kind,message))}
+function selectQ(id,scroll=true){active=id;const q=state.questions.find(x=>x.id===id);$("target").textContent="第"+(q?.number??"—")+"题";document.querySelectorAll("[data-q]").forEach(b=>b.classList.toggle("active",b.dataset.q===id));if(scroll)$("q-"+id)?.scrollIntoView({behavior:"smooth",block:"start"});}
+function setupNav(){for(const dest of [$("nav"),$("mobileNav")]){dest.replaceChildren();if(dest.id==="mobileNav"){const demo=mk("button",null,"示例卷");demo.onclick=()=>{renderPaper(structuredClone(subject==="chemistry"?CHEM_SAMPLE:SAMPLE));window.scrollTo(0,0)};dest.append(demo)}for(const q of state.questions){const b=mk("button",dest.id==="nav"?"navbtn":"",undefined);if(dest.id==="nav"){b.append(mk("b",null,q.number),mk("span",null,q.title))}else b.textContent="第"+q.number+"题";b.dataset.q=q.id;b.addEventListener("click",()=>selectQ(q.id));dest.append(b)}}}
+function mathElement(tag,cls,value){const e=mk(tag,cls||null,value);if(typeof katex==="undefined"||typeof value!=="string")return e;e.classList.add("formula-text");
+ const explicit=/\\\(|\\\[|\$\$/.test(value);
+ if(explicit&&typeof renderMathInElement==="function"){
+  renderMathInElement(e,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true},{left:"$$",right:"$$",display:true}],throwOnError:false,trust:false,strict:"ignore",maxExpand:1000,maxSize:20});return e;
+ }
+ // Earlier models returned undelimited LaTeX. Try only contiguous mathematical spans; keep raw text on any invalid span.
+ const parts=value.split(/([\u3400-\u9fff\u3000-\u303f\uFF00-\uFFEF\n]+)/);if(!parts.some(p=>/\\(?:frac|sqrt|det|left|right|overrightarrow|sin|cos|tan|cdot|pm)/.test(p)))return e;
+ e.replaceChildren();for(const part of parts){if(!/\\(?:frac|sqrt|det|left|right|overrightarrow|sin|cos|tan|cdot|pm)/.test(part)||part.length>800){const plain=mk("span",null,part);e.append(plain);continue}const span=mk("span");try{katex.render(part,span,{throwOnError:true,trust:false,strict:"ignore",maxExpand:1000,maxSize:20})}catch{span.textContent=part}e.append(span)}return e;
+}
+function details(label,content){const d=mk("details","reveal");d.append(mk("summary",null,label),content);return d}
+function renderPaper(paper,keepHistory=false){state=paper;paperCache[subject]=paper;if(!keepHistory)histories[subject]={};history=histories[subject];$("paperTitle").textContent=paper.title;$("thread").replaceChildren();setupNav();const msg=mk("div","paper-msg");msg.append(mk("div","userbubble","📎 "+paper.title+"\n帮我按题号讲解这份试卷，我想自己操作图形。"));$("thread").append(msg);const pm=mk("div","paper-meta");pm.append(mk("span","badge",paper.questions.length+" 道主问题"));if(paper.analysis_mode==="multimodal_direct")pm.append(mk("span","badge ok","原卷多模态解析 · "+paper.batch_count+" 批"),mk("span","badge warn","AI 解析待核对"));if(paper.analysis_mode==="multimodal_direct")$("thread").append(pm);
+for(const q of paper.questions){const article=mk("article","question");article.id="q-"+q.id;const label=mk("div","assistant-label");label.append(mk("span","avatar","∿"),mk("span",null,"MathLab · 题目解析"));const card=mk("section","card");const head=mk("div","question-head");const title=mk("div");title.append(mk("div","number","QUESTION "+q.number),mk("h2",null,q.title));const status=q.status==="verified"?["示例已核算","badge ok"]:q.status==="ai_unverified"?["AI 解析·待核对","badge warn"]:["等待解析","badge warn"];head.append(title,mk("span",status[1],status[0]));card.append(head,mathElement("div","prompt",q.prompt));if(q.source)card.append(mk("div","source",q.source));
+if(paper.source_pages&&Array.isArray(q.source_views)){const box=mk("div");for(const i of q.source_views){const src=paper.source_pages[String(i)];if(!src||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(src.url))continue;box.append(mk("p","small",src.label));const img=mk("img","source-page");img.src=src.url;img.alt=src.label;img.loading="lazy";box.append(img)}if(box.children.length)card.append(details("查看原卷图像 · 核对识别",box));const edit=mk("div","correction"),ta=mk("textarea");ta.value=q.prompt;ta.setAttribute("aria-label","修正题干");const revise=mk("button",null,"按修正内容重新解析（调用模型）");const msg=mk("p","small");edit.append(ta,revise,msg);revise.onclick=async()=>{if(!configured){msg.textContent="请先配置模型。";return}if(busy)return;busy=true;revise.disabled=true;msg.textContent="正在使用修正后的题干重新解析…";try{const r=await fetch("/api/revise",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subject,question:q,corrected_prompt:ta.value,source_images:sourceImages(q),...providerConfig})});const j=await r.json();if(!r.ok)throw Error(typeof j.detail==="string"?j.detail:"重新解析失败");paper.questions=paper.questions.map(x=>x.id===q.id?j.question:x);history[q.id]=[];renderPaper(paper,true);selectQ(q.id,false)}catch(err){msg.textContent=err.message}finally{busy=false;revise.disabled=false}};card.append(details("识别有误？修正题干",edit))}
+const w=checked(q.widget);if(w){if(w.type==="ellipse"){const {a,b}=w.params,c=Math.sqrt(a*a-b*b),extra=mk("div","focusvalues");extra.append(mk("span",null,"长半轴 a = "+fmt(a)),mk("span",null,"短半轴 b = "+fmt(b)),mk("span",null,"离心率 e = "+fmt(c/a)));card.append(extra)}card.append(chemKinds.has(w.type)?chemWidget(w):w.type==="log_symmetry"?logWidget(w):widget(w))}else if(q.status==="pending")card.append(mk("p","subtext","保留了原题；配置模型后才会生成该题的 AI 解析。"));else card.append(mk("p","subtext","该题没有匹配到已支持的互动模型，以下是文字解析。"));
+if(q.hint)card.append(details("先看一点提示",mathElement("p",null,q.hint)));
+if(q.steps.length){const inside=mk("div");const ol=mk("ol");for(const s of q.steps)ol.append(mathElement("li",null,s));inside.append(ol,mathElement("p","answer",q.answer));card.append(details("查看分步解析与答案",inside))}
+if(q.status==="ai_unverified")card.append(mk("p","subtext","交互数值由组件计算；题意、AI 推导及组件匹配尚未逐题证明正确。请核对原卷。"));
+const foot=mk("div","qfoot");const ask=mk("button",null,"针对这题追问 ↗");ask.onclick=()=>{selectQ(q.id,false);$("chatInput").focus()};foot.append(ask);card.append(foot);const follow=mk("div","followups");follow.id="follow-"+q.id;for(const h of (history[q.id]||[])){follow.append(mk("div",h.role==="user"?"ask":"reply",h.content))}article.append(label,card,follow);$("thread").append(article)}
+selectQ(paper.questions[0]?.id??"",false);const usage=paper.usage;const report=usage?`模型请求 ${usage.requests} 次 · ${usage.reported_requests}/${usage.requests} 次返回用量 · 已报告输入 ${usage.input_tokens} / 输出 ${usage.output_tokens} Token`:"";showAlert([...(paper.warnings||[]),report].filter(Boolean).join("\n"));}
+const axisColor="#b9c9e6", ink="#334c77", bright="#315def", mint="#089b91", amber="#e59335";
+const line=(x1,y1,x2,y2,color=axisColor,dash="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="1.8" ${dash?'stroke-dasharray="5 4"':''}/>`;
+const dot=(x,y,color=bright,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="white" stroke-width="1.5"/>`;
+const label=(x,y,v,color=ink)=>`<text x="${x}" y="${y}" font-size="12" font-weight="600" fill="${color}">${v}</text>`;
+function coord(limitX,limitY,cx=180,cy=135){const s=Math.min(148/limitX,105/limitY),X=x=>cx+x*s,Y=y=>cy-y*s;let grid="";const step=Math.max(1,Math.ceil(Math.max(limitX,limitY)/6));for(let i=-Math.floor(limitX/step)*step;i<=limitX;i+=step){if(i)grid+=line(X(i),10,X(i),250,"#e8edf7")}for(let i=-Math.floor(limitY/step)*step;i<=limitY;i+=step){if(i)grid+=line(10,Y(i),350,Y(i),"#e8edf7")}return {s,X,Y,grid:grid+line(10,cy,350,cy)+line(cx,8,cx,255)+label(337,cy-7,"x")+label(cx+6,21,"y")}}
+function plotPath(fn,min,max,X,Y){let d="";for(let i=0;i<=120;i++){const x=min+(max-min)*i/120,y=fn(x);d+=(i?" L":"M")+X(x).toFixed(2)+" "+Y(y).toFixed(2)}return `<path d="${d}" fill="none" stroke="${bright}" stroke-width="2.5"/>`}
+function draw(type,p,v){
+ if(type==="ellipse"){const {a,b}=p,c=Math.sqrt(a*a-b*b),t=v*Math.PI/180,x=a*Math.cos(t),y=b*Math.sin(t),d1=Math.hypot(x+c,y),d2=Math.hypot(x-c,y),{X,Y,s,grid}=coord(a*1.25,b*1.3);return {svg:grid+`<ellipse cx="${X(0)}" cy="${Y(0)}" rx="${a*s}" ry="${b*s}" fill="#eaf0ff" fill-opacity=".7" stroke="${bright}" stroke-width="2.5"/>`+line(X(-c),Y(0),X(x),Y(y),mint)+line(X(c),Y(0),X(x),Y(y),amber)+dot(X(-c),Y(0),mint)+dot(X(c),Y(0),amber)+dot(X(x),Y(y))+label(X(-c)-16,Y(0)+18,"F₁")+label(X(c)+5,Y(0)+18,"F₂")+label(clamp(X(x)+7,12,339),clamp(Y(y)-8,14,247),"P",bright), metrics:[["动点 P",fmt(x)+", "+fmt(y)],["PF₁",fmt(d1)],["PF₂",fmt(d2)],["距离和",fmt(d1+d2)]]}}
+ if(type==="quadratic"||type==="parabola_tangent"){const isQ=type==="quadratic",a=isQ?p.a:1/(2*p.p),b=isQ?p.b:0,c=isQ?p.c:0,fn=x=>a*x*x+b*x+c,center=isQ?-b/(2*a):0,x=v,y=fn(x),m=2*a*x+b;const left=center-Math.max(4,Math.abs(p.x-center)+2),right=center+Math.max(4,Math.abs(p.x-center)+2);const low=Math.min(fn(left),fn(right),fn(center),fn(v),0),high=Math.max(fn(left),fn(right),fn(center),fn(v),0),yMid=(low+high)/2;const scale=Math.min(145/((right-left)/2),100/Math.max(1,(high-low)/2)),X=z=>180+(z-center)*scale,Y=z=>135-(z-yMid)*scale;let svg=line(10,clamp(Y(0),9,254),350,clamp(Y(0),9,254))+line(clamp(X(0),10,350),8,clamp(X(0),10,350),254)+label(333,clamp(Y(0)-7,14,249),"x")+label(clamp(X(0)+5,15,335),20,"y")+plotPath(fn,left,right,X,Y)+dot(X(x),Y(y))+label(clamp(X(x)+8,12,330),clamp(Y(y)-8,14,245),"P",bright);
+ if(!isQ){const v1=x-1.6,v2=x+1.6;svg+=line(X(v1),Y(y+m*(v1-x)),X(v2),Y(y+m*(v2-x)),mint)}
+ else{svg+=dot(X(center),Y(fn(center)),mint)+label(clamp(X(center)+7,12,322),clamp(Y(fn(center))-8,14,248),"顶点",mint)}
+ return {svg,metrics:isQ?[["当前 x",fmt(x)],["当前 f(x)",fmt(y)],["顶点 y",fmt(fn(center))]]:[["当前 x",fmt(x)],["切点 y",fmt(y)],["切线斜率",fmt(m)],["截距",fmt(y-m*x)]]}}
+ if(type==="circle_chord"){const r=p.r,k=v,l=Math.sqrt(Math.max(0,r*r-k*k)),{X,Y,s,grid}=coord(r*1.3,r*1.3);return {svg:grid+`<circle cx="${X(0)}" cy="${Y(0)}" r="${r*s}" fill="#eaf0ff" stroke="${bright}" stroke-width="2.5"/>`+line(X(-l),Y(k),X(l),Y(k),mint)+line(X(0),Y(0),X(l),Y(k),amber)+line(X(0),Y(0),X(0),Y(k),ink,"dash")+dot(X(-l),Y(k),mint)+dot(X(l),Y(k),mint)+label(X(-l)-16,Y(k)-9,"A")+label(X(l)+5,Y(k)-9,"B"),metrics:[["半径",fmt(r)],["圆心距",fmt(Math.abs(k))],["半弦",fmt(l)],["弦长",fmt(2*l)]]}}
+ const n=p.n,k=p.k,prob=v,fact=n=>{let z=1;for(let i=2;i<=n;i++)z*=i;return z},pr=i=>fact(n)/fact(i)/fact(n-i)*prob**i*(1-prob)**(n-i),barWidth=310/(n+1),svg=line(23,238,343,238)+Array.from({length:n+1},(_,i)=>{const h=190*pr(i),x=26+i*barWidth;return `<rect x="${x}" y="${238-h}" width="${Math.max(8,barWidth-8)}" height="${h}" rx="4" fill="${i===k?mint:"#899ff0"}"/>`+label(x+2,252,i)}).join("");return {svg,metrics:[["试验次数",n+" 次"],["成功概率 p",fmt(prob)],["P(X="+k+")",(pr(k)*100).toFixed(2)+"%"]]}
+}
+function widget(w){const p=w.params,type=w.type;const names={ellipse:["焦点距离实验","角度 θ",0,360,1,45,"°","先改变角度，看看两段距离的总和有没有变化。"],quadratic:["二次函数实验","动点 x",-Math.max(4,Math.abs(p.x+p.b/(2*p.a))+2)-p.b/(2*p.a),Math.max(4,Math.abs(p.x+p.b/(2*p.a))+2)-p.b/(2*p.a),.05,p.x,"","拖动曲线上的观察点，找到顶点。"],parabola_tangent:["切线斜率实验","切点 x",-Math.max(4,Math.abs(p.x??0)+2),Math.max(4,Math.abs(p.x??0)+2),.05,p.x,"","观察不同切点的斜率；原题以初始位置为准。"],circle_chord:["圆与弦长实验","直线高度 k",-p.r,p.r,p.r/100,p.k,"","改变高度进行拓展探索；原题的直线以初始值为准。"],binomial:["概率分布实验","成功概率 p",0,1,.01,p.p,"","改变成功概率进行拓展探索；原题以初始概率为准。"]};
+const [name,ctrl,min,max,step,initial,unit,note]=names[type];const block=mk("div","widget"),head=mk("div","widget-head");head.append(mk("span",null,"◉ "+name),mk("span","badge ok","实时交互"));const inner=mk("div","widget-inner"),graph=mk("div","graph"),side=mk("div","controls"),svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 360 265");svg.setAttribute("role","img");svg.setAttribute("aria-label",name);graph.append(svg);const lab=mk("label",null,ctrl),value=mk("span","control-val");const input=mk("input");input.type="range";input.min=min;input.max=max;input.step="any";input.value=initial;input.setAttribute("aria-label",ctrl);lab.append(value);const metrics=mk("div","readout");side.append(lab,input,metrics,mk("p","widget-note",note));inner.append(graph,side);const actions=mk("div","widget-actions"),reset=mk("button",null,"恢复原题设定");actions.append(reset);block.append(head,inner,actions);
+function update(){const v=Number(input.value),d=draw(type,p,v);value.textContent=fmt(v)+unit;svg.innerHTML=d.svg;metrics.replaceChildren();for(const [labelTxt,data] of d.metrics){const row=mk("div","metric");row.append(mk("span",null,labelTxt),mk("strong",null,String(data)));metrics.append(row)}}
+input.addEventListener("input",update);reset.onclick=()=>{input.value=initial;update()};update();return block}
+function logValues(a,b,x){
+ const t=x-1, l=t===0?0:Math.log1p(t)-Math.log1p(-t);
+ return {y:l+a*x+b*t*t*t,d:2/(1-t*t)+a+3*b*t*t,t};
+}
+function logWidget(w){
+ const p=w.params, initial={a:p.a,b:p.b,x:p.x}, block=mk("div","widget log-widget"), head=mk("div","widget-head");
+ head.append(mk("span",null,"◉ 导数与参数实验"),mk("span","badge ok","实时交互"));
+ const tabs=mk("div","log-tabs"), modes=[["f","原函数 / 对称"],["d","导数 / 单调性"],["near","中心局部 / 第三问"]];let mode="f";
+ const modeButtons=modes.map(([key,title])=>{const btn=mk("button",null,title);btn.type="button";btn.onclick=()=>{mode=key;update()};tabs.append(btn);return btn});
+ const inner=mk("div","widget-inner"), graph=mk("div","graph"),side=mk("div","controls"),svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 480 310");svg.setAttribute("role","img");svg.setAttribute("aria-label","原函数及导数探索图");graph.append(svg);
+ const ctr={}, values={};
+ for(const [k,name,lo,hi,step] of [["a","参数 a",-5,3,.01],["b","参数 b",-3,3,.01],["x","观察点 x",.02,1.98,.01]]){
+ const row=mk("div","chem-range"),lab=mk("label",null,name),val=mk("span","control-val"),input=mk("input");input.type="range";input.min=lo;input.max=hi;input.step="any";input.value=initial[k];input.setAttribute("aria-label",name);lab.append(val);row.append(lab,input);side.append(row);ctr[k]=input;values[k]=val;input.addEventListener("input",update);}
+ const metrics=mk("div","readout"), note=mk("p","widget-note");side.append(metrics,note);inner.append(graph,side);
+ const actions=mk("div","widget-actions log-actions"),preset1=mk("button",null,"第一问：b = 0"),bad=mk("button",null,"反例 b = −1"),critical=mk("button",null,"临界 b = −2/3"),reset=mk("button",null,"恢复原题观察初值");
+ function preset(a,b,x,m){ctr.a.value=a;ctr.b.value=b;ctr.x.value=x;mode=m;update()}
+ preset1.onclick=()=>preset(-2,0,1,"d");bad.onclick=()=>preset(-2,-1,1.25,"near");critical.onclick=()=>preset(-2,-2/3,1.25,"near");reset.onclick=()=>preset(initial.a,initial.b,initial.x,"f");actions.append(preset1,bad,critical,reset);
+ block.append(head,tabs,inner,actions);
+ function update(){
+ const a=Number(ctr.a.value),rawB=Number(ctr.b.value),b=Math.abs(rawB+2/3)<1e-12?-2/3:rawB,x=Number(ctr.x.value),v=logValues(a,b,x),near=mode==="near",deriv=mode==="d";
+ for(const k of Object.keys(ctr))values[k].textContent=k==="b"&&Math.abs(b+2/3)<1e-10?"−2/3":fmt(Number(ctr[k].value));
+ modeButtons.forEach((btn,i)=>{btn.classList.toggle("active",modes[i][0]===mode);btn.setAttribute("aria-pressed",String(modes[i][0]===mode))});
+ const xmin=near?.5:.03,xmax=near?1.5:1.97,fn=z=>{const u=logValues(a,b,z);return deriv?u.d:u.y};
+ let vals=Array.from({length:161},(_,i)=>fn(xmin+(xmax-xmin)*i/160)),min=Math.min(...vals,deriv?0:-2),max=Math.max(...vals,deriv?0:-2);
+ if(near&&Math.abs(a+2)<1e-10){min=Math.min(min,-2.015);max=Math.max(max,-1.985)}else if(deriv){max=Math.min(max,35)} 
+ const marg=Math.max(.006,(max-min)*.09);min-=marg;max+=marg;
+ const X=z=>48+(z-xmin)/(xmax-xmin)*411,Y=z=>272-(z-min)/(max-min)*239;
+ const yp=deriv?0:-2, clip="log-"+Math.random().toString(36).slice(2);let grid="";
+ for(let i=0;i<5;i++){const y=min+(max-min)*i/4,pos=Y(y);grid+=line(48,pos,459,pos,"#e5eaf4")+label(4,pos+4,Math.abs(y)<.00001?"0":y.toFixed(2))}
+ for(const t of near?[.5,.75,1,1.25,1.5]:[.25,.5,1,1.5,1.75])grid+=line(X(t),33,X(t),272,"#e5eaf4")+label(X(t)-10,292,t);
+ let path="";for(let i=0;i<=200;i++){const z=xmin+(xmax-xmin)*i/200;path+=(i?" L":"M")+X(z).toFixed(2)+" "+Y(fn(z)).toFixed(2)}
+ const inside=x>=xmin&&x<=xmax,other=2-x,yy=fn(x),yy2=fn(other);let points="";
+ if(!deriv){points+=dot(X(1),Y(a),mint,5)+label(X(1)+8,Y(a)-10,"C(1,a)",mint);if(inside)points+=line(X(x),Y(yy),X(other),Y(yy2),mint,"dash")+dot(X(other),Y(yy2),mint,5)}
+ if(inside)points+=dot(X(x),Y(yy),amber,6)+label(clamp(X(x)+8,50,430),clamp(Y(yy)-10,43,264),"P",amber);
+ svg.innerHTML='<defs><clipPath id="'+clip+'"><rect x="48" y="33" width="411" height="239"/></clipPath></defs>'+grid+label(48,20,deriv?"f′(x)":"f(x)")+'<g clip-path="url(#'+clip+')">'+line(X(1),33,X(1),272,ink,"dash")+line(48,Y(yp),459,Y(yp),amber,"dash")+'<path d="'+path+'" stroke="'+bright+'" stroke-width="2.7" fill="none"/>'+points+'</g>'+label(350,17,deriv?"参考线 y=0":"参考线 y=−2",amber)+label(465,307,"x");
+ metrics.replaceChildren();let entries=[["f(x)",fmt(v.y)],["f′(x)",fmt(v.d)],["对称中心","(1, "+fmt(a)+")"]];
+ if(near){entries=[["f(x)+2",(v.y+2).toFixed(5)],["f′(x)",v.d.toFixed(5)],["第三问",Math.abs(a+2)>1e-9?"需 a = −2":b>=-2/3?"满足条件":"不满足条件"]]}
+ for(const [k,data] of entries){const row=mk("div",k==="第三问"&&data!=="满足条件"?"metric invalid":"metric");row.append(mk("span",null,k),mk("strong",null,data));metrics.append(row)}
+ note.textContent=near?"局部放大：橙色虚线是 y = −2；a = −2 时观察 x > 1 一侧是否始终在其上方。临界值由证明决定，不是采样猜测。":deriv?"橙色虚线为导数零线；第一问令 b = 0，a = −2 时导数最低值为 0。":"蓝线为函数，P 与绿色对称点的中点始终为 C(1,a)。参数滑块是探索，不改变原题的答案。";
+ }
+ update();return block
+}
+
+const chemKinds=new Set(["titration","equilibrium","molecule","balance_oxide","separation_flow","functional_group","kinetics_data"]);
+function phAt(p,v){const hNet=(p.acid_m*p.acid_ml-p.base_m*v)/(p.acid_ml+v);const root=Math.sqrt(hNet*hNet+4e-14);const h=hNet>=0?(hNet+root)/2:2e-14/(root-hNet);return -Math.log10(h)}
+function equilibriumAt(p,k){return {a:p.total/(1+k),b:p.total*k/(1+k)}}
+function ratesAt(p,i){const start=p.c0*p.ratio**i,end=p.c0*p.ratio**(i+1);return {start,end,rate:start-end}}
+function atomCounts(x,y,z){return {metalL:x,metalR:2*z,oxygenL:2*y,oxygenR:3*z,ok:x===2*z&&2*y===3*z}}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function chemWidget(w){
+ const p=w.params,type=w.type;
+ const map={titration:["滴定曲线 · 理论模型","移动体积滑块，观察等当点附近的 pH 突变。该图为理想化理论计算，不是实验操作指导。"],
+ equilibrium:["化学平衡 · 守恒与比值","滑动 K 探索不同平衡常数对应的组成。K 不是速率；改变 K 是比较不同条件的理想模型。"],
+ molecule:["分子构型 · 可旋转模型","拖动滑块旋转三维投影；选择不同分子比较构型。成键角度为典型值或理想值，球棍模型非实际尺度。"],
+ balance_oxide:["方程式配平 · 守恒挑战","改变反应式前的系数，比较两侧原子数。只修改系数，不改下标；本组件只讨论符号守恒。"],
+ separation_flow:["工艺流程 · 追踪物质","通过步骤滑块观察物质流向。此图是假想分离的概念图，不是实际工艺操作方案。"],
+ functional_group:["有机结构 · 比较官能团","切换结构，观察含氧部分的连接方式。高亮代表官能团，不代表电子密度或实际键长。"],
+ kinetics_data:["数据分析 · 平均速率","滑动选择一个时间间隔，根据两端浓度计算平均消耗速率；趋势并不能单独证明反应机理。"]};
+ const [name,note]=map[type]; const block=mk("div","widget chem-widget"),head=mk("div","widget-head");
+ head.append(mk("span",null,"◉ "+name),mk("span","badge ok","实时交互"));
+ const inner=mk("div","widget-inner"),graph=mk("div","graph"),side=mk("div","controls"),svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 360 265");svg.setAttribute("role","img");svg.setAttribute("aria-label",name);graph.append(svg);
+ const controls=mk("div","chem-controls"),metrics=mk("div","readout");side.append(controls,metrics,mk("p","widget-note",note));inner.append(graph,side);
+ const actions=mk("div","widget-actions"),reset=mk("button",null,"恢复原题设定");actions.append(reset);block.append(head,inner,actions);let arrays=[];
+ function range(title,min,max,step,initial,unit=""){const wrap=mk("div","chem-range"),lab=mk("label",null,title),val=mk("span","control-val"),input=mk("input");input.type="range";input.min=min;input.max=max;input.step=step;input.value=initial;input.setAttribute("aria-label",title);lab.append(val);wrap.append(lab,input);controls.append(wrap);arrays.push({input,val,initial,unit});input.addEventListener("input",update);return input}
+ function setMetrics(items){metrics.replaceChildren();for(const [a,b] of items){const row=mk("div","metric");row.append(mk("span",null,a),mk("strong",null,String(b)));metrics.append(row)}}
+ let selector=null,con=null,angle=null,x=null,y=null,z=null;
+ if(type==="titration") con=range("理论碱体积",0,2*p.acid_ml*p.acid_m/p.base_m,"any",0," mL");
+ if(type==="equilibrium") con=range("平衡常数 K",.1,10,"any",p.k);
+ if(type==="separation_flow") con=range("流程节点",0,2,1,0);
+ if(type==="functional_group") con=range("结构编号",0,2,1,p.species);
+ if(type==="kinetics_data") con=range("时间间隔起点",0,p.intervals-1,1,0," min");
+ if(type==="molecule"){const selectRow=mk("label","chem-select","分子");selector=mk("select");selector.setAttribute("aria-label","选择分子");for(const [i,n] of ["CO₂","H₂O","CH₄"].entries()){const op=mk("option",null,n);op.value=i;selector.append(op)}selector.value=String(p.species);selector.addEventListener("change",update);selectRow.append(selector);controls.append(selectRow);angle=range("旋转角度",0,360,1,25,"°");}
+ if(type==="balance_oxide"){const metal=p.metal===0?"Fe":"Al";x=range(metal+" 系数",1,12,1,1);y=range("O₂ 系数",1,12,1,1);z=range(metal+"₂O₃ 系数",1,12,1,1);}
+ function update(){
+  arrays.forEach(({input,val,unit})=>{val.textContent=(input.step==="1"?String(Math.round(Number(input.value))):fmt(Number(input.value)))+unit});
+  if(type==="titration"){
+   const veq=p.acid_ml*p.acid_m/p.base_m,max=veq*2,v=Number(con.value),ph=phAt(p,v),X=a=>39+a/max*295,Y=a=>232-a/14*202;let plot="";
+   const pts=Array.from({length:301},(_,i)=>max*i/300);pts.push(veq,veq*.9999,veq*1.0001);pts.sort((a,b)=>a-b);
+   for(const a of pts){plot+=(plot?" L":"M")+fmt(X(a))+" "+fmt(Y(clamp(phAt(p,a),0,14)))}
+   let g="";for(let i=0;i<=14;i+=2){g+=line(39,Y(i),336,Y(i),"#e2e8f4")+label(13,Y(i)+4,i)}
+   svg.innerHTML=g+line(39,30,39,232)+line(39,232,341,232)+label(16,18,"pH")+label(245,254,"体积 (mL)")+line(X(veq),30,X(veq),232,mint,"dash")+label(clamp(X(veq)+5,40,285),42,"等当点",mint)+`<path d="${plot}" fill="none" stroke="${bright}" stroke-width="2.6"/>`+dot(X(v),Y(clamp(ph,0,14)),amber,7)+label(X(0),251,"0")+label(X(max)-20,251,fmt(max));
+   setMetrics([["理论 pH",fmt(ph)],["等当点体积",fmt(veq)+" mL"],["当前区域",Math.abs(v-veq)<1e-8?"等当点":v<veq?"酸过量":"碱过量"]]);
+  }else if(type==="equilibrium"){
+   const k=Number(con.value);const r=equilibriumAt(p,k);const wA=296*r.a/p.total,wB=296-wA;
+   const box=(x,y,w,h,color)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${color}"/>`;
+   svg.innerHTML=label(30,38,"平衡组成 · 总浓度守恒")+box(30,68,296,45,"#e7ebf4")+box(30,68,wA,45,bright)+box(30+wA,68,wB,45,mint)+label(30,147,"A  "+fmt(r.a)+" mol/L",bright)+label(30,175,"B  "+fmt(r.b)+" mol/L",mint)+label(30,219,"K = [B] / [A] = "+fmt(k));
+   setMetrics([["[A]",fmt(r.a)],["[B]",fmt(r.b)],["浓度和",fmt(r.a+r.b)+" mol/L"]]);
+  }else if(type==="molecule"){
+   const id=Number(selector.value),rad=Number(angle.value)*Math.PI/180,theta=104.5*Math.PI/180/2,t=1/Math.sqrt(3);const mols=[
+    {name:"CO₂",center:"C",outer:"O",coords:[[-1,0,0],[1,0,0]],shape:"直线形",degree:"180°"},
+    {name:"H₂O",center:"O",outer:"H",coords:[[-Math.sin(theta),0,Math.cos(theta)],[Math.sin(theta),0,Math.cos(theta)]],shape:"V 形",degree:"约104.5°"},
+    {name:"CH₄",center:"C",outer:"H",coords:[[t,t,t],[-t,-t,t],[-t,t,-t],[t,-t,-t]],shape:"正四面体",degree:"约109.5°"}
+   ];const m=mols[id]||mols[1];const proj=([x0,y0,z0])=>{const x=x0*Math.cos(rad)+z0*Math.sin(rad),z=-x0*Math.sin(rad)+z0*Math.cos(rad);const y=y0*Math.cos(.38)-z*Math.sin(.38);return [180+x*87,135+y*87,z]};const atoms=m.coords.map(proj).sort((a,b)=>a[2]-b[2]);let g=label(18,23,m.name+" · 空间投影")+label(18,249,"转动分子以观察不同角度");
+   for(const [x,y,z] of atoms)g+=line(180,135,x,y,"#8b99aa");
+   function ball(x,y,name,fill,r){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">${name}</text>`}
+   for(const [x,y,z] of atoms.filter(v=>v[2]<0))g+=ball(x,y,m.outer,m.outer==="O"?"#d85c62":"#6a87b3",m.outer==="O"?18:15);
+   g+=ball(180,135,m.center,m.center==="O"?"#d85c62":"#324766",22);
+   for(const [x,y,z] of atoms.filter(v=>v[2]>=0))g+=ball(x,y,m.outer,m.outer==="O"?"#d85c62":"#6a87b3",m.outer==="O"?18:15);
+   svg.innerHTML=g;setMetrics([["分子",m.name],["构型",m.shape],["键角",m.degree]]);
+  }else if(type==="separation_flow"){
+   const stage=Number(con.value),highlight=(n)=>n===stage?"#dcebe8":"#eff3fa";function box(x,y,w,h,t,n){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" stroke="${n===stage?mint:axisColor}" stroke-width="1.5" fill="${highlight(n)}"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" fill="#334c77" font-size="12" font-weight="600">${t}</text>`}
+   let g=box(103,14,154,40,"原料 X + Y + 溶剂",0)+line(180,54,180,69)+box(103,69,154,36,"Ⅰ 固液分离",1)+line(103,87,68,87)+line(68,87,68,126)+box(19,126,98,36,"不溶固体 X",1)+line(180,105,180,126)+box(126,126,108,36,"液相 Y+溶剂",1)+line(180,162,180,178)+box(103,178,154,32,"Ⅱ 溶剂分离",2)+line(103,194,61,194)+line(61,194,61,224)+line(257,194,298,194)+line(298,194,298,224)+box(21,224,80,31,"溶剂",2)+box(258,224,80,31,"Y",2);svg.innerHTML=g;
+   const facts=[["原料","X、Y、溶剂"],["第一节点","不溶 X / 含 Y 液相"],["第二节点","溶剂 / 非挥发 Y"]];setMetrics([["当前节点",stage===0?"读题":stage===1?"固液分离":"溶剂分离"],facts[stage],["原则",stage===0?"确定各相":stage===1?"物态差异":"物性差异"]]);
+  }else if(type==="functional_group"){
+   const species=Number(con.value),groups=[
+    {name:"乙醇",left:"CH₃CH₂",group:"—OH",right:"",term:"醇羟基"},
+    {name:"乙酸",left:"CH₃",group:"—C(=O)—OH",right:"",term:"羧基"},
+    {name:"乙酸乙酯",left:"CH₃",group:"—C(=O)—O—",right:"CH₂CH₃",term:"酯基"}];const a=groups[species]||groups[2];
+   const tx=(x,y,t,c="#334c77",size=15)=>`<text x="${x}" y="${y}" fill="${c}" font-weight="700" font-size="${size}">${t}</text>`;const gx=species===0?122:84,gw=species===0?63:146;
+   svg.innerHTML=label(20,25,"结构简式：高亮含氧连接部分")+`<rect x="${gx}" y="91" width="${gw}" height="47" rx="8" fill="#dcf3ef" stroke="${mint}" stroke-dasharray="4 3"/>`+tx(species===0?31:34,120,a.left)+tx(gx+8,120,a.group,mint,16)+tx(gx+gw+8,120,a.right)+tx(28,187,a.name)+tx(28,216,"主要官能团："+a.term,mint);
+   setMetrics([["结构",a.name],["官能团",a.term],["观察重点","含氧连接"]]);
+  }else if(type==="kinetics_data"){
+   const i=Number(con.value),r=ratesAt(p,i),X=t=>37+t/p.intervals*294,Y=c=>230-c/p.c0*199;let plot="",marks="";
+   for(let j=0;j<=p.intervals;j++){const v=p.c0*p.ratio**j;plot+=(j?" L":"M")+fmt(X(j))+" "+fmt(Y(v));marks+=dot(X(j),Y(v),j===i||j===i+1?mint:bright,5)+label(X(j)-4,249,j)}
+   svg.innerHTML=line(37,25,37,230)+line(37,230,340,230)+label(12,19,"浓度")+label(250,263,"时间 (min)")+`<rect x="${X(i)}" y="24" width="${X(i+1)-X(i)}" height="207" fill="#e1f4ef"/><path d="${plot}" fill="none" stroke="${bright}" stroke-width="2.5"/>`+marks+line(X(i),Y(r.start),X(i+1),Y(r.end),mint);
+   setMetrics([["时间间隔",i+"–"+(i+1)+" min"],["起始浓度",r.start.toFixed(3)],["终止浓度",r.end.toFixed(3)],["平均消耗速率",r.rate.toFixed(3)]]);
+  }else{
+   const a=Number(x.value),b=Number(y.value),c=Number(z.value),r=atomCounts(a,b,c),metal=p.metal===0?"Fe":"Al",minimal=r.ok&&gcd(gcd(a,b),c)===1;
+   let g=label(28,34,a+metal+" + "+b+"O₂ → "+c+metal+"₂O₃")+label(28,65,"反应物")+label(205,65,"生成物");const bars=[[r.metalL,r.metalR,metal],[r.oxygenL,r.oxygenR,"O"]];for(const [i,[l,rr,symbol]] of bars.entries()){const yy=90+i*74,scale=110/Math.max(1,l,rr),color=l===rr?mint:amber;g+=`<rect x="28" y="${yy}" width="${Math.max(1,l*scale)}" height="22" rx="4" fill="${color}"/><rect x="205" y="${yy}" width="${Math.max(1,rr*scale)}" height="22" rx="4" fill="${color}"/>`+label(28,yy+40,symbol+": "+l)+label(205,yy+40,symbol+": "+rr)}
+   g+=label(28,247,r.ok?(minimal?"已配平：最简整数比":"已守恒：还可约分"):"原子数还不相等",r.ok?mint:amber);svg.innerHTML=g;
+   setMetrics([[metal+" 原子数",r.metalL+" / "+r.metalR],["O 原子数",r.oxygenL+" / "+r.oxygenR],["检查结果",r.ok?(minimal?"最简配平":"已守恒，可约分"):"未配平"]]);
+  }
+ }
+ reset.onclick=()=>{arrays.forEach(({input,initial})=>input.value=initial);if(selector)selector.value=String(p.species);update()};update();return block
+}
+
+function sourceImages(q){return (q.source_views||[]).slice(0,3).map(i=>state.source_pages?.[String(i)]?.url).filter(Boolean)}
+function refreshProviderUI(){
+ const active=providerConfig.provider;
+ configured=active==="server"?envStatus.configured:active!=="offline"&&!!providerConfig.api_key;
+ vision=active==="server"?envStatus.vision:configured;
+ const label=active==="bailian_deepseek"?"百炼 DeepSeek V4.1 Flash":active==="deepseek"?"DeepSeek Flash":active==="qwen"?"Qwen3-VL-Plus":active==="server"&&configured?envStatus.model:"离线";
+ $("mode").textContent=configured?(providerResponded?"AI 已响应 · ":"AI 已配置 · ")+label:"离线解析";
+ $("mode").classList.toggle("ok",configured);
+ $("modelSummary").textContent=configured?label+(providerResponded?" · 接口已响应":" · 待连接验证"):"离线 / 本机配置";
+ $("vision").disabled=!vision||["deepseek","qwen","bailian_deepseek"].includes(active);if(!vision)$("vision").checked=false;
+ if(["deepseek","qwen","bailian_deepseek"].includes(active))$("vision").checked=true;
+ $("visionTop").classList.toggle("hidden",!vision||["deepseek","qwen","bailian_deepseek"].includes(active));syncVision();
+ $("chatNote").textContent=configured?"解析与追问将发给已选供应商，可能产生 API 费用。":"离线示例：配置模型后才能实时解析或追问。";
+}
+function providerFields(){const active=$("providerSelect").value;$("keyRow").classList.toggle("hidden",!["deepseek","qwen","bailian_deepseek"].includes(active));$("baseRow").classList.toggle("hidden",!(["qwen","bailian_deepseek"].includes(active)));$("providerKey").value="";$("providerBase").value=active==="bailian_deepseek"?"https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1":"";$("providerHint").textContent=active==="bailian_deepseek"?"模型为 deepseek-v4.1-flash，使用千问AI平台按量付费 Key。默认北京接入地址，可按控制台官方地址修改。":active==="qwen"?"模型为 qwen3-vl-plus。API Key 和 Base URL 必须来自同一个百炼工作区。以控制台实际地址为准。":active==="deepseek"?"模型为 deepseek-flash，直接接收多张原卷图片。官方地址 api.deepseek.com。":"使用服务端已有配置，或不调用模型。"}
+$("providerSelect").onchange=providerFields;
+$("applyProvider").onclick=()=>{if(busy)return;const p=$("providerSelect").value,k=$("providerKey").value.trim(),base=$("providerBase").value.trim();if((["deepseek","qwen","bailian_deepseek"].includes(p))&&!k){$("providerStatus").textContent="请填写 API Key。";return}if(p==="qwen"&&!base){$("providerStatus").textContent="请填写百炼控制台 Base URL。";return}providerResponded=false;providerConfig={provider:p,api_key:k,api_base:base};$("providerKey").value="";$("providerStatus").textContent="已应用，仅本页面有效；首次导入时进行真实 API 请求。";refreshProviderUI()};
+async function status(){if(location.protocol==="file:"){$("mode").textContent="离线演示";$("sampleLink").classList.add("hidden");$("modelPanel").classList.add("hidden");return}try{const r=await fetch("/api/status");envStatus=await r.json();refreshProviderUI()}catch{$("mode").textContent="离线演示"}}
+
+function upload(){if(location.protocol==="file:"){showAlert("本文件是可离线演示版；请按源码包 README 启动本地服务后使用 PDF/DOCX 上传功能。");window.scrollTo(0,0);return}$("file").click()}
+function syncVision(){const b=$("visionTop");b.textContent=$("vision").checked?"识图开":"识图关";b.setAttribute("aria-pressed",String($("vision").checked))}$("visionTop").onclick=()=>{$("vision").checked=!$("vision").checked;syncVision()};$("vision").onchange=syncVision;function setSubject(next){if(busy)return;subject=next;$("challengeHero").classList.toggle("hidden",next!=="math");for(const n of ["math","chem"]){const b=$(n+"Tab");b.classList.toggle("active",next===(n==="math"?"math":"chemistry"));b.setAttribute("aria-pressed",String(next===(n==="math"?"math":"chemistry")))}$("introTitle").textContent=next==="chemistry"?"让化学原理动起来。":"让一道题，变成一个实验。";$("introText").textContent=next==="chemistry"?"从反应曲线、分子构型和方程式，到流程、官能团与数据分析。先用交互观察，再展开原理。均为课堂理论模型。":"沿着原试卷题号学习。先动手操作图形，再打开提示和推导。每个交互组件都出现在 AI 对话里，不需要跳转到另一个页面。";$("sampleLink").href="/example.docx?subject="+next;$("sampleLink").textContent=next==="chemistry"?"下载测试用化学试卷":"下载测试用数学试卷";renderPaper(paperCache[next],true);window.scrollTo(0,0)}$("mathTab").onclick=()=>setSubject("math");$("chemTab").onclick=()=>setSubject("chemistry");$("uploadSide").onclick=upload;$("uploadTop").onclick=upload;$("demoSide").onclick=()=>{renderPaper(structuredClone(subject==="chemistry"?CHEM_SAMPLE:SAMPLE));window.scrollTo(0,0)};
+$("file").onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>15*1024*1024){showAlert("文件超过15 MB，请拆分。");return}if(busy)return;busy=true;$("uploadSide").disabled=$("uploadTop").disabled=true;showAlert("正在解析 "+file.name+"，如果配置了 AI 将逐批生成解析……","loader");window.scrollTo(0,0);try{const f=new FormData;f.append("file",file);f.append("subject",subject);if(vision&&$("vision").checked&&$("pageRange").value.trim())f.append("page_range",$("pageRange").value.trim());for(const [k,v] of Object.entries(providerConfig))f.append(k,v);f.append("use_vision",String($("vision").checked||(/\.(png|jpe?g)$/i.test(file.name)&&vision)));const r=await fetch("/api/import",{method:"POST",body:f});const j=await r.json();if(!r.ok)throw Error(j.detail||"导入失败");if(j.usage&&j.usage.reported_requests>0){providerResponded=true;refreshProviderUI()}renderPaper(j)}catch(e){showAlert(e.message)}finally{busy=false;$("uploadSide").disabled=$("uploadTop").disabled=false;$("file").value=""}};
+$("chatForm").onsubmit=async e=>{e.preventDefault();const q=state.questions.find(q=>q.id===active),message=$("chatInput").value.trim();if(!q||!message)return;const id=q.id,reqSubject=subject,reqHistory=history,follow=$("follow-"+id);follow.append(mk("div","ask",message));$("chatInput").value="";const reply=mk("div","reply",configured?"正在思考…":"离线演示：不能实时追问。请先打开本题的提示或分步解析；配置模型后可对本题继续对话。");follow.append(reply);if(!configured){reply.scrollIntoView({behavior:"smooth",block:"center"});return}$("send").disabled=true;try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subject:reqSubject,question:q,message,history:reqHistory[id]||[],source_images:sourceImages(q),...providerConfig})});const j=await r.json();if(!r.ok)throw Error(j.detail||"回答失败");reply.textContent=j.answer;(reqHistory[id]??=[]).push({role:"user",content:message},{role:"assistant",content:j.answer})}catch(err){reply.textContent=err.message}finally{$("send").disabled=false;reply.scrollIntoView({behavior:"smooth",block:"center"})}};
+async function exportPaper(){
+ const btn=$("exportTop");btn.disabled=true;const original=btn.textContent;btn.textContent="正在打包…";
+ try{
+ const doc=document.documentElement.cloneNode(true), q=x=>doc.querySelector("#"+x);
+ // Clone only the static shell. Never serialize live provider config, form fields or unrelated papers/history.
+ for(const id of ["thread","nav","mobileNav","alert"])q(id).replaceChildren();
+ for(const input of doc.querySelectorAll("input,textarea")){input.removeAttribute("value");input.value="";if(input.tagName==="TEXTAREA")input.textContent=""}
+ const mainScript=Array.from(doc.querySelectorAll("script")).find(el=>!el.src&&el.textContent.includes("const SAMPLE ="));
+ if(!mainScript)throw Error("无法找到工作台脚本。");
+ // Exported state is data, not executable model output. Escape script terminators.
+ const snapshot=JSON.stringify({paper:state,subject}).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+ const sentinel="/* EXPORT_DATA */";let code=mainScript.textContent.replace(/^\/\* EXPORT_DATA \*\/[\s\S]*?\/\* END_EXPORT_DATA \*\//,"");
+ mainScript.textContent=sentinel+"\nconst EXPORTED_PAPER="+snapshot+";\n/* END_EXPORT_DATA */\n"+code;
+ // Bundle local KaTeX assets when served by MathLab. A file:// demo may be blocked from reading
+ // sibling files, so retain readable plain-text math if that happens. No exposed third-party URLs.
+ const assets=Array.from(doc.querySelectorAll("script[src]"));
+ for(const el of assets){
+   const src=el.getAttribute("src");try{const r=await fetch(src);if(!r.ok)throw Error();const inline=document.createElement("script");inline.textContent=(await r.text()).replace(/<\/script/gi,"<\\/script");el.replaceWith(inline)}catch{el.remove()}
+ }
+ const css=doc.querySelector('link[rel="stylesheet"]');
+ if(css){try{const href=css.getAttribute("href"),res=await fetch(href);if(!res.ok)throw Error();let style=await res.text();
+ const urls=[...new Set(Array.from(style.matchAll(/url\((fonts\/[^)]+\.woff2)\)/g),m=>m[1]))];const fonts=new Map();
+ await Promise.all(urls.map(async path=>{const r=await fetch(new URL(path,new URL(href,location.href)));if(!r.ok)throw Error();const blob=await r.blob();const data=await new Promise((ok,fail)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=fail;reader.readAsDataURL(blob)});fonts.set(path,data)}));
+ style=style.replace(/src:url\((fonts\/[^)]+\.woff2)\) format\("[^"]+"\)(?:,url\([^)]+\) format\("[^"]+"\))*/g,(_,path)=>"src:url("+fonts.get(path)+") format(\"woff2\")");
+ const inline=document.createElement("style");inline.textContent=style;css.replaceWith(inline);
+ }catch{css.remove()}}
+ const html="<!DOCTYPE html>\n<!-- Bundled KaTeX license:\n"+"The MIT License (MIT)\n\nCopyright (c) 2013-2020 Khan Academy and other contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"+"\n-->\n"+doc.outerHTML;const url=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="MathLab-"+(state.title||"互动解析").replace(/[\\/:*?"<>|]/g,"-")+".html";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);const title=$("paperTitle"),normal=title.textContent;title.textContent=normal+" · HTML 导出成功";setTimeout(()=>{if(title.textContent===normal+" · HTML 导出成功")title.textContent=normal},6000);
+ }catch(err){showAlert("导出失败："+err.message)}finally{btn.disabled=false;btn.textContent=original}
+}
+$("exportTop").onclick=exportPaper;
+
+function openChallenge(){if(busy)return;if(subject!=="math")setSubject("math");renderPaper(structuredClone(CHALLENGE));window.scrollTo(0,0)}
+$("challengeSide").onclick=$("challengeHero").onclick=openChallenge;
+function activateExported(){if(typeof EXPORTED_PAPER!=="undefined"){const {paper,subject:sub}=EXPORTED_PAPER;paperCache[sub]=paper;setSubject(sub);document.body.classList.add("export-mode");$("mode").textContent="离线导出";$("modelPanel").classList.add("hidden");$("chatNote").textContent="离线导出：图形可操作，实时追问需返回原工作台。";}else{setSubject("math");status();}}
+activateExported();
+</script></body></html>

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+.venv/
+.pytest_cache/
+*.pyc
+*.log
+real-papers/
+private-test-pdfs/
+.env.*
+!.env.example
