@@ -14,6 +14,11 @@ jobs:
       - run: pip install -r requirements.txt httpx
       - run: python -m unittest discover -s tests -v
       - run: node tests/ui_logic_test.cjs
+      - run: python -m unittest discover -s skills/mathlab-micro-lesson/tests -p test_builder.py -v
+      - run: |
+          tmpdir=$(mktemp -d)
+          python skills/mathlab-micro-lesson/scripts/build_lesson.py skills/mathlab-micro-lesson/references/example-course.json "$tmpdir/lesson.html"
+          node skills/mathlab-micro-lesson/tests/test_offline_ui.cjs "$tmpdir/lesson.html"
   browser:
     runs-on: ubuntu-latest
     steps:
@@ -25,3 +30,4 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_challenge.py
       - run: python tests/browser_lesson.py
+      - run: python skills/mathlab-micro-lesson/tests/browser_offline.py

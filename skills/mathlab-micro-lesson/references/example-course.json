@@ -1,0 +1,29 @@
+{
+  "title": "三大统计分布：构造、尾概率与自由度",
+  "steps": [
+    {
+      "title": "卡方分布的构造",
+      "concept": "独立标准正态变量平方和与自由度",
+      "explanation": "设 Z₁,…,Zₖ 是相互独立的标准正态变量，则 \\(X=\\sum_{i=1}^{k}Z_i^2\\sim\\chi^2(k)\\)。自由度 k 表示独立平方项数。期望 E(X)=k，方差 Var(X)=2k。对独立正态样本 n 个观测值，使用样本均值估计总体均值后，方差统计量的自由度为 n−1。",
+      "widget": {"type": "distribution_pdf", "params": {"family": 0, "df1": 6, "df2": 8}},
+      "quiz": {"type": "choice", "prompt": "若 X ∼ χ²(6)，E(X) 等于多少？", "options": ["3", "6", "12", "36"], "correct": 1, "feedback": ["这是自由度的一半，不是期望。", "正确，卡方分布的期望等于自由度。", "12 是方差，不是期望。", "期望不需要把自由度平方。"], "hint": "卡方变量是 k 个独立标准正态变量平方的和。", "explanation": "E(X)=k=6；Var(X)=2k=12。"},
+      "retry": {"type": "numeric", "prompt": "若 W ∼ χ²(7)，求 Var(W)，只填整数。", "answer": 14, "tolerance": 0, "hint": "卡方变量的方差是自由度的两倍。", "explanation": "Var(W)=2×7=14。"}
+    },
+    {
+      "title": "t 分布的对称性与尾概率",
+      "concept": "右尾临界值和左尾的镜像关系",
+      "explanation": "设 \\(Z\\sim N(0,1)\\) 且 \\(U\\sim\\chi^2(\\nu)\\) 独立，则 \\(T=Z/\\sqrt{U/\\nu}\\sim t_\\nu\\)。t 密度关于零对称。这里定义右尾临界值 tα(ν) 满足 P(T>tα(ν))=α；因此 P(T<−tα(ν))=α。读表先核对表头的尾部约定。",
+      "widget": {"type": "distribution_pdf", "params": {"family": 1, "df1": 9, "df2": 8}},
+      "quiz": {"type": "choice", "prompt": "在右尾约定下，t₀.₀₅(9) 表示什么？", "options": ["左尾面积为 0.05 的临界值", "双尾总面积为 0.05 的临界值", "右尾面积为 0.05 的临界值", "密度等于 0.05 的点"], "correct": 2, "feedback": ["这是左尾约定，此处明确规定右尾。", "单侧尾面积不是双尾总面积。", "正确，临界值右侧的概率为 0.05。", "密度值不是累计面积（概率）。"], "hint": "把定义中的 P(T>tα) 对应到曲线右侧面积。", "explanation": "按定义右尾 P(T>t₀.₀₅(9))=0.05。"},
+      "retry": {"type": "numeric", "prompt": "令 c=t₀.₀₅(9)，沿用右尾约定。求 P(T<−c)，只填小数。", "answer": 0.05, "tolerance": 0, "hint": "分布关于零对称，左右镜像尾面积相等。", "explanation": "由对称性，P(T<−c)=P(T>c)=0.05。"}
+    },
+    {
+      "title": "F 分布的自由度与倒数性质",
+      "concept": "倒数时分子分母自由度对换",
+      "explanation": "若 U ∼ χ²(m)、V ∼ χ²(n) 相互独立，则 \\(F=(U/m)/(V/n)\\sim F(m,n)\\)，并有 1/F ∼ F(n,m)。F 只取正值；取倒数会反转不等号。查表时须同时核对分子、分母自由度和尾概率约定。",
+      "widget": {"type": "distribution_pdf", "params": {"family": 2, "df1": 5, "df2": 10}},
+      "quiz": {"type": "choice", "prompt": "若 X ∼ F(5,10)，则 1/X 服从？", "options": ["F(10,5)", "F(5,10)", "t(5)", "χ²(10)"], "correct": 0, "feedback": ["正确，原来的分母成为倒数的分子，两个自由度交换。", "取倒数时不能保留自由度顺序。", "倒数仍是两个卡方自由度标准化后的比值。", "两个自由度的比值不是卡方分布。"], "hint": "将 (U/5)/(V/10) 整体取倒数。", "explanation": "1/X=(V/10)/(U/5)，按 F 分布定义服从 F(10,5)。"},
+      "retry": {"type": "choice", "prompt": "X ∼ F(5,10)，Y=1/X。若 c>0，事件 X<c 等价于？", "options": ["Y<1/c", "Y>1/c", "Y>c", "Y<c"], "correct": 1, "feedback": ["正数取倒数必须反转不等号。", "正确，X<c 等价于 1/X>1/c。", "临界值也必须取倒数。", "不等号方向和临界值都不正确。"], "hint": "在正数区间，函数 1/x 单调递减。", "explanation": "X<c 且 X,c>0，因此 1/X>1/c，即 Y>1/c。"}
+    }
+  ]
+}

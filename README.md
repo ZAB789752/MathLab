@@ -33,6 +33,18 @@
 
 [微课协议、验证与已知限制](docs/V050_MICRO_LESSONS.md) · [源码工作台](static/index.html)
 
+## MathLab Skill：使用你自己的 Agent 生成微课
+
+[下载完整 Skill ZIP](skills/mathlab-micro-lesson.zip) · [单文件微课示例 HTML](skills/MathLab-微课体验-v0.5.0.html)
+
+老师也可以不部署 MathLab、不申请新的 API Key，而将 [MathLab 微课 Skill](skills/mathlab-micro-lesson/SKILL.md) 整个文件夹交给支持 Agent Skills 和 Python/文件工具的助手。Agent 使用自身模型额度，生成受限课程 JSON，离线构建器将其渲染成单个可交互 HTML；不使用 MathLab 的额外在线服务。教师应该先核对题目、答案、图形，再把 HTML 发给学生练习。学生无需账号、API Key、服务器或联网。
+
+示例指令：
+
+> 使用 MathLab Micro Lesson Skill，为普通本科期末复习生成「卡方、t、F 三大统计分布」微课。每次一个知识点，先让我作答，再显示错因、补练或下一关。最终生成可离线打开的 HTML，供学生学习。
+
+如果助手没有原生 Skill 安装功能，但具备文件访问及 Python 执行能力，也可以让它阅读该文件夹的 `SKILL.md` 并运行构建器；普通纯文本聊天只能生成结构化课程数据，不能保证直接执行/交付成品。详细说明见 Skill 本身。
+
 ## Windows 本地启动
 
 需要 Python 3.10+，建议用 Python 3.12。解压源码包，在 PowerShell 进入项目目录：
