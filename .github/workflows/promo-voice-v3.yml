@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install edge-tts
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: python demo/render_promo_v3_voice.py
       - uses: actions/upload-artifact@v4
         with:
