@@ -1,6 +1,8 @@
 # MathLab · 演示
 
-**主要演示：** [压轴函数单文件 HTML](Challenge.html) 与 [高清带字幕讲解](MathLab-Demo.mp4)。题目为2024新课标Ⅰ卷第18题题意转述；人工校算离线示例，完整证明见 [V043_CHALLENGE](../docs/V043_CHALLENGE.md)。
+**微课演示：** [MathLab-MicroLesson.mp4](MathLab-MicroLesson.mp4)，81 秒 1080p / 30fps，Edge TTS 中文旁白及字幕；真实浏览器录屏，演示教师将微课导出为单文件 HTML。
+
+**主要试卷演示：** [压轴函数单文件 HTML](Challenge.html) 与 [高清带字幕讲解](MathLab-Demo.mp4)。题目为2024新课标Ⅰ卷第18题题意转述；人工校算离线示例，完整证明见 [V043_CHALLENGE](../docs/V043_CHALLENGE.md)。
 
 ## 历史圆锥曲线 Demo
 
