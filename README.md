@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/MathLab.svg" width="104" alt="MathLab logo"></p>
+
 # MathLab · 理科互动试卷 Agent（v0.5.0 · 微课与多模态试卷工作台）
 
 **目标**：把整张试卷变成同一个 AI 聊天工作台里的交互式讲解。学生按题号浏览、操作数学图形、展开提示和答案，并在原对话中追问。不是单题跳转外部网页。v0.5 新增微课学习模式：每次一个知识点、交互练习、错因反馈、补练与真实进度记录。
@@ -133,7 +135,7 @@ python -m unittest discover -s tests -v
 node tests/ui_logic_test.cjs
 ```
 
-v0.5 本地回归：48 个 Python 单元/API 测试、79 项 JS 逻辑检查（含33项微课状态、密度曲线和评分验证）。浏览器验收脚本 `tests/browser_lesson.py` 覆盖五关、补练、跳过、模式切换、导出与移动端；本次云端缺少可执行 Chromium，浏览器及真实模型联调需另外验证。
+v0.5 本地回归：48 个 Python 单元/API 测试、79 项 JS 逻辑检查（含33项微课状态、密度曲线和评分验证）。浏览器验收脚本 `tests/browser_lesson.py` 覆盖五关、补练、跳过、模式切换、导出与移动端；GitHub Actions 已通过桌面/移动端 Chromium 验收及原压轴交互回归；自由主题的真实模型联调仍待验证。
 
 另附 Chromium 端到端测试：`python tests/browser_test.py`（需先 `python -m pip install playwright` 与 `python -m playwright install chromium`）。内含详细数学、化学控制测试 `tests/browser_live.py` 和 `tests/browser_chem_live.py`，使用环境变量 `CHROMIUM` 指定 Chromium 可执行文件。
 
