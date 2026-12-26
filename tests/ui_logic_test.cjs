@@ -7,9 +7,9 @@ class Elem{
  set id(v){this._id=v;idMap.set(v,this)} get id(){return this._id}
  set textContent(v){this._text=String(v);this.children=[]} get textContent(){return this._text+this.children.map(x=>typeof x==="string"?x:x.textContent).join(" ")}
  append(...nodes){this.children.push(...nodes)} replaceChildren(...n){this.children=n;this._text=""}
- addEventListener(name,fn){this.listeners[name]=fn} setAttribute(k,v){this.attributes[k]=v} scrollIntoView(){} focus(){}
+ querySelectorAll(tag){const result=[];for(const c of this.children){if(c instanceof Elem){if(c.tagName===tag)result.push(c);result.push(...c.querySelectorAll(tag))}}return result} addEventListener(name,fn){this.listeners[name]=fn} setAttribute(k,v){this.attributes[k]=v} scrollIntoView(){} focus(){}
 }
-const doc={getElementById:id=>idMap.get(id),createElement:t=>new Elem(t),createElementNS:(_,t)=>new Elem(t),querySelectorAll:()=>[]}
+const doc={body:new Elem("body"),getElementById:id=>idMap.get(id),createElement:t=>new Elem(t),createElementNS:(_,t)=>new Elem(t),querySelectorAll:()=>[]}
 for(const match of page.matchAll(/\bid="([^"]+)"/g)){const x=new Elem("div");x.id=match[1]}
 const context={document:doc,console,structuredClone,location:{protocol:"file:"},window:{scrollTo(){}},Math,Number,String,Object,Array,JSON};
 vm.createContext(context);
@@ -62,3 +62,27 @@ const chemistry=vm.runInContext(`(() => {
 })()`,context);
 assert(chemistry.every(Boolean),chemistry);
 console.log("PASS: "+chemistry.length+" chemistry checks including 7 visible component structures and subject switching (DOM stub).");
+
+const micro=vm.runInContext(`(() => {
+ let checks=[]; const step=DISTRIBUTION_COURSE.steps[0];
+ checks.push(validateLessonCourse(DISTRIBUTION_COURSE));checks.push(!validateLessonCourse({title:'bad',steps:[]}));
+ checks.push(lessonGrade(step.quiz,1),!lessonGrade(step.quiz,0),!lessonGrade(step.quiz,'1'));
+ checks.push(lessonGrade(step.retry,'7'),!lessonGrade(step.retry,'7x'),!lessonGrade(step.retry,''),!lessonGrade(step.retry,'Infinity'));
+ checks.push(!distributionParams({type:'distribution_pdf',params:{family:1,df1:0,df2:6}}));
+ // Numerical check against closed forms, and normalized density via quadrature on a broad domain.
+ checks.push(Math.abs(density(0,2,4,8)-Math.exp(-1)/2)<1e-10);
+ checks.push(Math.abs(density(1,1,5,8)-density(1,-1,5,8))<1e-12);
+ for(const [f,a,b,lo,hi] of [[0,6,8,0,100],[1,8,8,-50,50],[2,5,10,0,100]]){const n=30000,h=(hi-lo)/n;let sum=0;for(let i=0;i<n;i++)sum+=density(f,lo+(i+.5)*h,a,b)*h;checks.push(Math.abs(sum-1)<.0001)}
+ setLearningMode(true);startLesson(DISTRIBUTION_COURSE,'三大统计分布');checks.push(lessonIndex===0,lessonRecords.every(r=>!r.done));
+ // Simulate selecting the wrong choice. No fake advancement; then take a remedial problem.
+ let card=document.getElementById('lesson-step-1'),box=card.children.at(-1),options=box.children[2],ctrl=box.children[3],fb=box.children[4];
+ checks.push(!fb.textContent.includes('回答正确'),ctrl.children[0].disabled===true);
+ options.children[0].children[0].listeners.change();ctrl.children[0].onclick();checks.push(lessonRecords[0].attempts===1,!lessonRecords[0].done,lessonIndex===0,fb.textContent.includes('这次不对'));
+ fb.children.at(-1).onclick();box=card.children.at(-1);box.children[2].children[0].value='7';box.children[2].children[0].listeners.input();box.children[3].children[0].onclick();checks.push(lessonRecords[0].passed,lessonRecords[0].attempts===2,!lessonRecords[0].firstCorrect,document.getElementById('lessonProgressText').textContent.includes('答对 1'));
+ box.children[4].children.at(-1).onclick();checks.push(lessonIndex===1);
+ card=document.getElementById('lesson-step-2');box=card.children.at(-1);box.children[3].children[2].onclick();checks.push(lessonRecords[1].done,!lessonRecords[1].passed);
+ box.children[4].children.at(-1).onclick();checks.push(lessonIndex===2);
+ const saved=lessonIndex;setLearningMode(false);setLearningMode(true);checks.push(lessonIndex===saved,state.questions.length===5);
+ return checks;
+})()`,context);
+assert(micro.every(Boolean),micro);console.log('PASS: '+micro.length+' micro-course checks (validation, PDFs, real answer state, wrong/retry/skip, and mode memory).');

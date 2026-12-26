@@ -11,6 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, Field
 import providers
+import lesson
 
 ROOT = Path(__file__).parent
 # Read local configuration without overriding externally supplied settings.
@@ -127,7 +128,7 @@ def parse_json(raw):
         raise ValueError("AI 没有返回有效 JSON，请重试或更换模型。") from None
 
 def validate_widget(w, subject=None):
-    if not isinstance(w, dict) or w.get("type") not in WIDGETS or not isinstance(w.get("params"), dict):
+    if not isinstance(w, dict) or not isinstance(w.get("type"),str) or w.get("type") not in WIDGETS or not isinstance(w.get("params"), dict):
         return None
     kind = w["type"]
     if subject and ((kind in CHEM_TYPES) != (subject=="chemistry")): return None
@@ -491,6 +492,24 @@ def revise(req:ReviseRequest):
             if out['status']!='ai_unverified':raise ValueError('重新解析未成功，保留原结果；可重试。')
             out['source_views']=[x for x in req.question.get('source_views',[])[:25] if type(x)is int and 1<=x<=25]
             return {'question':out,'usage':providers.usage_summary()}
+    except ValueError as e:raise HTTPException(400,str(e)) from None
+
+class LessonRequest(BaseModel):
+    topic: str=Field(min_length=1,max_length=500)
+    level: str=Field(default="普通本科期末",max_length=100)
+    provider: str="server"
+    api_key: str=""
+    api_base: str=""
+
+@app.post("/api/lesson")
+def generate_lesson(req:LessonRequest):
+    try:
+        if not req.topic.strip():raise ValueError("请输入学习主题。")
+        with providers.use(req.provider,req.api_key,req.api_base):
+            if not configured():raise ValueError("请先配置模型，或打开离线微课示例。")
+            raw=parse_json(call_model([{"role":"system","content":lesson.SYSTEM},{"role":"user","content":json.dumps({"topic":req.topic,"level":req.level},ensure_ascii=False)}],max_tokens=8500,json_mode=True))
+            course=lesson.validate_course(raw,validate_widget)
+            return {"course":course,"usage":providers.usage_summary()}
     except ValueError as e:raise HTTPException(400,str(e)) from None
 
 if __name__=="__main__":
