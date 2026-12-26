@@ -86,3 +86,7 @@ const micro=vm.runInContext(`(() => {
  return checks;
 })()`,context);
 assert(micro.every(Boolean),micro);console.log('PASS: '+micro.length+' micro-course checks (validation, PDFs, real answer state, wrong/retry/skip, and mode memory).');
+assert.deepEqual([...vm.runInContext(`(() => {
+ const item={answer:'0.4'};
+ return [studyResult(item,'0.5'),studyResult(item,'0.4'),studyResult({...item},'.4')];
+})()`,context)],['再想一想','答对了 · 非首次独立作答','首次作答正确']);

@@ -352,6 +352,39 @@ def sample_data(subject="math"):
 def normalize(text):
     return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text.replace("²","^2").replace("³","^3").replace("−","-").replace("℃","摄氏度").replace("°C","摄氏度").replace("→","->").replace("⇌","<=>"))).lower()
 
+def independent_probability(q):
+    """Only grade the complete, narrow decimal exercise format."""
+    from decimal import Decimal
+    number = r"(0\.\d{1,6}|1(?:\.0{1,6})?|0)"
+    match = re.fullmatch(
+        rf"已知\s*(?:(A、B\s*(?:相互)?独立)[，,]\s*)?P\(A\)\s*=\s*{number}"
+        rf"[，,]\s*P\(A∩B\)\s*=\s*{number}[，,]\s*求\s*P\(B\)[。？?]?",
+        q["prompt"])
+    if not match:
+        return q
+    independent, a, both = match.groups()
+    if Decimal(both) > Decimal(a):
+        reason = "条件矛盾，交集概率不能超过 P(A)。"
+    elif Decimal(a) == 0:
+        reason = "信息不足，P(A) 为零，无法相除。"
+    elif not independent:
+        reason = "信息不足，未给出独立性，不能直接使用乘法公式反求。"
+    else:
+        value = Decimal(both) / Decimal(a)
+        extra = {"prompt": "已知 A、B 独立，P(A)=0.6，P(A∩B)=0.18，求P(B)。",
+                 "answer": "0.3", "steps": ["由独立性，P(B)=0.18/0.6=0.3。"]}
+        result = dict(q, title="独立事件", status="verified", answer=str(value),
+                      steps=["由独立性，P(A∩B)=P(A)P(B)。", f"P(B)={both}/{a}。"],
+                      numeric=True)
+        if (Decimal(a), Decimal(both)) != (Decimal(".6"), Decimal(".18")):
+            result["practice"] = extra
+        return result
+    result = dict(q, status="insufficient", title="请核对条件", reason=reason, answer="", steps=[], hint="", widget=None)
+    for key in ("numeric", "practice"):
+        result.pop(key, None)
+    return result
+
+
 def recognize_sample(questions,subject="math"):
     # Only EXACT known question text receives verified offline answers.
     lookup={normalize(q["prompt"]):q for q in sample_data(subject)["questions"]}
@@ -360,7 +393,7 @@ def recognize_sample(questions,subject="math"):
         known=lookup.get(normalize(q["prompt"]))
         if known:
             out.append({**known,"id":q["id"],"number":q["number"],"prompt":q["prompt"]})
-        else: out.append(q)
+        else: out.append(independent_probability(q) if subject=="math" else q)
     return out
 
 @app.get("/")

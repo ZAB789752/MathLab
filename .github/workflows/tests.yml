@@ -30,4 +30,5 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_challenge.py
       - run: python tests/browser_lesson.py
+      - run: python tests/browser_study.py
       - run: python skills/mathlab-micro-lesson/tests/browser_offline.py

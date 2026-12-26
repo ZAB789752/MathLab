@@ -31,12 +31,12 @@ button:active:not(:disabled){transform:translateY(0)}
 @media(max-width:850px){.log-widget .widget-inner{grid-template-columns:1fr}}
 @media(max-width:630px){.hero-wave{opacity:.23}.top-right #exportTop{white-space:nowrap}.topbar h1{max-width:48vw}.log-widget .metric strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.export-mode #uploadTop,.export-mode #uploadSide,.export-mode #demoSide,.export-mode #challengeSide,.export-mode #challengeHero,.export-mode #sampleLink,.export-mode .subject-nav,.export-mode #visionTop,.export-mode .side>label{display:none!important}.export-mode #chatInput,.export-mode #send{display:none!important}.export-mode .qfoot{display:none}
+.export-mode #uploadTop,.export-mode #uploadSide,.export-mode #demoSide,.export-mode #challengeSide,.export-mode #challengeHero,.export-mode #sampleLink,.export-mode .subject-nav,.export-mode #visionTop,.export-mode .side>label{display:none!important}.export-mode #chatInput,.export-mode #send{display:none!important}.export-mode .paper-ask{display:none}
 
 .mode-nav{display:flex;gap:8px;margin-bottom:14px;padding:5px;border:1px solid var(--line);border-radius:14px;background:#fff}.mode-nav button{flex:1;background:transparent;color:#4d6084}.mode-nav button.active{background:var(--brand);color:white}.lesson-panel{display:none}.lesson-mode .lesson-panel{display:block}.lesson-mode .subject-nav,.lesson-mode .intro,.lesson-mode #thread,.lesson-mode #alert,.lesson-mode #chatForm,.lesson-mode #uploadTop,.lesson-mode #visionTop,.lesson-mode #uploadSide,.lesson-mode #demoSide,.lesson-mode #challengeSide,.lesson-mode #sampleLink,.lesson-mode .side>label,.lesson-mode .side h2,.lesson-mode #nav,.lesson-mode #mobileNav,.lesson-mode #pageRange{display:none!important}.lesson-mode .content{padding-bottom:45px}.lesson-mode #modelPanel{margin-bottom:20px}.lesson-start{margin-bottom:20px}.lesson-start h2,.lesson-plan h2,.lesson-step h2{margin:0 0 12px}.lesson-start .tag{font-size:12px;color:#3159d4;font-weight:800;letter-spacing:1px}.lesson-start-form{display:grid;grid-template-columns:1fr auto;gap:10px;margin:16px 0 8px;align-items:end}.lesson-start-form label{font-size:12px;display:grid;gap:4px;color:#50618a}.lesson-start-form input,.lesson-start-form select,.lesson-number{padding:10px 12px;background:#f9fbff;border:1px solid var(--line);border-radius:10px;font:inherit;width:100%;min-width:0}.lesson-start-form button{grid-column:1/-1}.lesson-progress{margin:16px 0;padding:13px;border:1px solid var(--line);border-radius:14px;background:white}.lesson-progress progress{width:100%;height:13px;accent-color:var(--teal);display:block;margin-bottom:6px}.lesson-plan,.lesson-step,.lesson-summary{margin:12px 0 28px;scroll-margin:90px;animation:rise .35s ease-out}.lesson-plan ol{padding-left:22px;margin:12px 0 0;columns:2}.lesson-explanation,.lesson-question{white-space:pre-wrap;overflow-wrap:anywhere}.lesson-quiz{padding:16px;background:#f7f9ff;border:1px solid var(--line);border-radius:14px;margin-top:18px}.lesson-question{font-weight:650;font-size:16px}.lesson-options{display:grid;gap:8px}.lesson-option{display:flex;gap:10px;align-items:center;padding:11px 12px;border:1px solid #dfe5f0;background:white;border-radius:10px;cursor:pointer;overflow-wrap:anywhere}.lesson-option:hover,.lesson-option.selected{background:#e8efff;border-color:#7899ef}.lesson-option input{accent-color:var(--brand);flex-shrink:0}.lesson-letter{color:#3159d4;font-size:12px;font-weight:700}.lesson-option span:last-child{min-width:0}.lesson-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.lesson-feedback:not(:empty){border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.lesson-pass,.lesson-wrong{font-weight:800;padding:6px 12px;border-radius:9px;display:inline-block}.lesson-pass{color:#08776b;background:#e4f6ed}.lesson-wrong{color:#9c4a18;background:#fff0dd}.lesson-note{background:#e8efff;border-radius:8px;padding:10px 12px;color:#364f83;white-space:pre-wrap}.lesson-summary-row{padding:10px 0;border-bottom:1px solid var(--line);margin:6px 0}.lesson-summary button{margin-top:16px}.lesson-ask{border-top:1px solid var(--line);margin-top:18px;padding-top:5px}.lesson-ask .lesson-start-form{grid-template-columns:1fr auto}.lesson-ask .lesson-start-form button{grid-column:auto}.lesson-ask .followups{margin-top:5px}.export-mode .mode-nav,.export-mode .lesson-start{display:none!important}.lesson-mode .top-right{flex-shrink:0}@media(max-width:630px){.lesson-start-form{grid-template-columns:1fr}.lesson-plan ol{columns:1}.lesson-quiz{padding:10px}.lesson-actions button{font-size:12px}.lesson-mode .topbar h1{max-width:48vw}.lesson-step{scroll-margin:65px}.lesson-mode .content{padding:12px 10px 50px}}
-</style>
+#study{width:min(92vw,650px);max-height:85vh;margin:auto;border:0;border-radius:20px;padding:24px;color:inherit}#study::backdrop{background:#10203988}#study textarea{width:100%}#study button{margin:4px}</style>
 </head>
-<body>
+<body><dialog id="study" aria-label="逐题学习"></dialog>
 <div class="layout"><aside class="side"><div class="brand"><div class="brandmark" aria-label="MathLab logo"><svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
   <title id="title">MathLab</title><desc id="desc">蓝色对话气泡中的白色函数曲线和青色互动点</desc>
   <defs><linearGradient id="blue" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#416DF0"/><stop offset="1" stop-color="#2449C4"/></linearGradient></defs>
@@ -45,7 +45,7 @@ button:active:not(:disabled){transform:translateY(0)}
   <path d="M47 151C80 144 87 75 119 89C151 103 154 169 184 128C194 115 203 93 214 66" fill="none" stroke="#FFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="174" cy="138" r="15" fill="#25D9BD" stroke="#FFF" stroke-width="5"/>
 </svg>
-</div><div>MathLab<div class="small">理科互动试卷 Agent</div></div></div><button id="uploadSide" class="primary">＋ 导入试卷</button><button id="demoSide">⌘ 打开示例卷</button><button id="challengeSide">✦ 压轴函数挑战</button><a class="demo-link" href="/example.docx" id="sampleLink">↓ 下载测试用数学试卷</a><label class="small"><input type="checkbox" id="vision"> 多模态直接解题（自动用于 DeepSeek / Qwen）</label><h2>试卷题目 · INDEX</h2><nav id="nav"></nav><div class="sidefoot">本地工作台 · 原型 v0.5.0<br>图形是可计算组件，不执行 AI 生成的任意代码。</div></aside>
+</div><div>MathLab<div class="small">理科互动试卷 Agent</div></div></div><button id="uploadSide" class="primary">＋ 导入试卷</button><button id="demoSide">⌘ 打开示例卷</button><button id="challengeSide">✦ 压轴函数挑战</button><a class="demo-link" href="/example.docx" id="sampleLink">↓ 下载测试用数学试卷</a><label class="small"><input type="checkbox" id="vision"> 多模态直接解题（自动用于 DeepSeek / Qwen）</label><h2>试卷题目 · INDEX</h2><nav id="nav"></nav><div class="sidefoot">本地工作台 · 原型 v0.5.1<br>图形是可计算组件，不执行 AI 生成的任意代码。</div></aside>
 <main class="main"><header class="topbar"><h1 id="paperTitle">MathLab</h1><div class="top-right"><span id="mode" class="badge">离线示例</span><button id="visionTop" class="hidden" aria-pressed="false">识图关</button><button id="exportTop" title="保存当前题目和交互图形为独立 HTML">导出 HTML</button><button id="uploadTop">上传试卷</button></div></header><nav id="mobileNav" class="mobile-nav"></nav><div class="content">
 <nav class="mode-nav" aria-label="学习模式"><button id="paperModeBtn" class="active" aria-pressed="true">试卷解析</button><button id="lessonModeBtn" aria-pressed="false">微课学习</button></nav><nav class="subject-nav" aria-label="学科"><button data-subject="math" id="mathTab" class="active">∑ 数学</button><button data-subject="chemistry" id="chemTab">⚗ 化学</button></nav><section class="intro"><span class="tag">MATH LAB / 01</span><h2 id="introTitle">让一道题，变成一个实验。</h2><p id="introText">沿着原试卷题号学习。先动手操作图形，再打开提示和推导。每个交互组件都出现在 AI 对话里，不需要跳转到另一个页面。</p><button id="challengeHero" class="hero-cta">试试高考压轴函数 <span>↗</span></button><svg class="hero-wave" viewBox="0 0 280 140" aria-hidden="true"><path d="M0 102 C70 102 73 35 140 70 S210 112 280 22"/><path d="M0 120 C70 120 90 55 140 85 S210 125 280 40"/><circle cx="140" cy="70" r="5"/></svg></section>
 <details class="model-panel" id="modelPanel"><summary>⚙ 模型供应商 <span id="modelSummary" class="model-summary">离线 / 本机配置</span></summary><div class="model-grid"><label>选择供应商<select id="providerSelect"><option value="server">现有 .env / 离线示例</option><option value="deepseek">DeepSeek · Flash 视觉</option><option value="bailian_deepseek">千问AI平台 · DeepSeek V4.1 Flash</option><option value="qwen">Qwen · Qwen3-VL-Plus</option><option value="offline">仅离线，不调用 API</option></select></label><label id="keyRow" class="hidden">API Key<input id="providerKey" type="password" autocomplete="off" placeholder="只存于当前页面内存"></label><label id="baseRow" class="wide hidden">百炼控制台 Base URL<input id="providerBase" type="url" autocomplete="off" placeholder="https://你的工作区.cn-beijing.maas.aliyuncs.com/compatible-mode/v1" maxlength="250"></label><label class="wide">可选：仅解析 PDF / Word 指定页码（如 1-8，留空整卷）<input id="pageRange" type="text" placeholder="1-8" maxlength="20" autocomplete="off"></label><p class="subtext wide" id="providerHint">图像会通过你选择的模型供应商进行直接解析，可能产生费用，不上传给 MathLab 公共服务器。</p></div><div class="model-actions"><p class="small" id="providerStatus" role="status">不会在浏览器持久化密钥。每次导入/追问才发起模型请求。</p><button id="applyProvider" class="primary" type="button">应用选择</button></div></details><div id="alert" role="status"></div><div id="thread"></div><section class="lesson-panel" aria-label="微课学习"><div class="card lesson-start"><div class="tag">MICRO LESSON / 02</div><h2>一次一个知识点，学会再往下。</h2><p class="small">生成学习路线、分步讲解、交互练习和针对错因的补练。先做题，不提前公布答案。</p><form id="lessonForm" class="lesson-start-form"><label>学习主题<input id="lessonTopic" maxlength="500" required placeholder="例如：卡方、t、F 三大统计分布"></label><label>学习程度<select id="lessonLevel"><option>普通本科期末</option><option>高中基础</option><option>高中进阶</option><option>大学基础</option></select></label><button id="lessonGenerate" class="primary" type="submit">生成我的微课（调用模型）</button></form><button id="lessonDemo" type="button">离线体验：三大统计分布 ↗</button><p id="lessonStatus" class="small" role="status">离线示例无需 API。自由主题使用已配置供应商；作答在本机评分。</p></div><div id="lessonProgress" class="lesson-progress hidden"><progress id="lessonProgressBar" aria-label="学习进度" max="5" value="0"></progress><span id="lessonProgressText" class="small"></span></div><div id="lessonThread"></div></section>
@@ -253,14 +253,69 @@ function mathElement(tag,cls,value){const e=mk(tag,cls||null,value);if(typeof ka
  e.replaceChildren();for(const part of parts){if(!/\\(?:frac|sqrt|det|left|right|overrightarrow|sin|cos|tan|cdot|pm)/.test(part)||part.length>800){const plain=mk("span",null,part);e.append(plain);continue}const span=mk("span");try{katex.render(part,span,{throwOnError:true,trust:false,strict:"ignore",maxExpand:1000,maxSize:20})}catch{span.textContent=part}e.append(span)}return e;
 }
 function details(label,content){const d=mk("details","reveal");d.append(mk("summary",null,label),content);return d}
+// Session evidence belongs to a question object, never to its reusable number.
+const attempts=new WeakMap();
+function studyResult(item,value){
+ const independent=!attempts.has(item);
+ const correct=lessonGrade({type:'numeric',answer:Number(item.answer),tolerance:1e-8},value);
+ attempts.set(item,true);
+ return correct?(independent?'首次作答正确':'答对了 · 非首次独立作答'):'再想一想';
+}
+function study(index,extra=false){
+ const original=state.questions[index], item=extra?original.practice:original;
+ const panel=$('study'), body=mk('div','lesson-quiz'), actions=mk('div','qfoot');
+ const next=index+1;
+ panel.replaceChildren(
+   mk('div','small',state.title+' · 第'+original.number+'题 · '+next+'/'+state.questions.length),
+   mk('h2',null,extra?'改编补练 · 非原题':'试卷题目'),
+   mk('p','source',original.source||''),
+   mathElement('div','prompt',item.prompt),body,actions);
+ if(!extra){
+   const image=$('q-'+original.id).querySelector('.source-page');
+   if(image)body.before(image.closest('details').cloneNode(true));
+ }
+ function reveal(){
+   attempts.set(item,true);
+   body.replaceChildren(mk('p','small','已查看解析 · 不计为独立掌握'));
+   if(item.status==='ai_unverified')body.append(mk('p','badge warn','AI 解析待核对'));
+   for(const step of item.steps)body.append(mathElement('p',null,step));
+   body.append(mathElement('p','answer',item.answer));
+   if(item.practice)body.append(lessonButton('改编补练',()=>study(index,true)));
+ }
+ const available=item.steps.length && item.answer;
+ function write(){
+   const input=mk('textarea'), feedback=mk('p');
+   input.placeholder=extra||item.numeric?'输入小数（误差 ≤ 0.00000001）':'写下你的思路或答案';
+   input.setAttribute('aria-label','我的答案');
+   feedback.setAttribute('role','status');
+   body.replaceChildren(input,feedback);
+   if(extra||item.numeric)body.append(lessonButton('提交答案',()=>{
+     feedback.textContent=Number.isFinite(lessonNum(input.value))?studyResult(item,input.value):'请输入有效数字';
+   },true));
+   else feedback.textContent='自行对照，暂不自动判分';
+   if(available)body.append(lessonButton('查看解析',reveal));
+   input.focus();
+ }
+ if(item.reason)body.append(mk('p','warning',item.reason));
+ else{
+   body.append(lessonButton('先做',write,true));
+   if(available)body.append(lessonButton('直接看解析',reveal));
+   else body.append(mk('p','small','暂无可靠解析，请核对题干与条件。'));
+ }
+ if(extra)actions.append(lessonButton('回到原题',()=>study(index)));
+ if(next<state.questions.length)actions.append(lessonButton('下一题',()=>study(next)));
+ actions.append(lessonButton('返回试卷',()=>{panel.close();selectQ(original.id)}));
+ if(!panel.open)panel.showModal();
+ panel.scrollTop=0;
+}
 function renderPaper(paper,keepHistory=false){state=paper;paperCache[subject]=paper;if(!keepHistory)histories[subject]={};history=histories[subject];$("paperTitle").textContent=paper.title;$("thread").replaceChildren();setupNav();const msg=mk("div","paper-msg");msg.append(mk("div","userbubble","📎 "+paper.title+"\n帮我按题号讲解这份试卷，我想自己操作图形。"));$("thread").append(msg);const pm=mk("div","paper-meta");pm.append(mk("span","badge",paper.questions.length+" 道主问题"));if(paper.analysis_mode==="multimodal_direct")pm.append(mk("span","badge ok","原卷多模态解析 · "+paper.batch_count+" 批"),mk("span","badge warn","AI 解析待核对"));if(paper.analysis_mode==="multimodal_direct")$("thread").append(pm);
-for(const q of paper.questions){const article=mk("article","question");article.id="q-"+q.id;const label=mk("div","assistant-label");label.append(mk("span","avatar","∿"),mk("span",null,"MathLab · 题目解析"));const card=mk("section","card");const head=mk("div","question-head");const title=mk("div");title.append(mk("div","number","QUESTION "+q.number),mk("h2",null,q.title));const status=q.status==="verified"?["示例已核算","badge ok"]:q.status==="ai_unverified"?["AI 解析·待核对","badge warn"]:["等待解析","badge warn"];head.append(title,mk("span",status[1],status[0]));card.append(head,mathElement("div","prompt",q.prompt));if(q.source)card.append(mk("div","source",q.source));
+for(const q of paper.questions){const article=mk("article","question");article.id="q-"+q.id;const label=mk("div","assistant-label");label.append(mk("span","avatar","∿"),mk("span",null,"MathLab · 题目解析"));const card=mk("section","card");const head=mk("div","question-head");const title=mk("div");title.append(mk("div","number","QUESTION "+q.number),mk("h2",null,q.title));const status=q.status==="verified"?[q.numeric?"已核算":"示例已核算","badge ok"]:q.status==="ai_unverified"?["AI 解析·待核对","badge warn"]:q.reason?["条件待核对","badge warn"]:["等待解析","badge warn"];head.append(title,mk("span",status[1],status[0]));card.append(head,mathElement("div","prompt",q.prompt));if(q.source)card.append(mk("div","source",q.source));
 if(paper.source_pages&&Array.isArray(q.source_views)){const box=mk("div");for(const i of q.source_views){const src=paper.source_pages[String(i)];if(!src||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(src.url))continue;box.append(mk("p","small",src.label));const img=mk("img","source-page");img.src=src.url;img.alt=src.label;img.loading="lazy";box.append(img)}if(box.children.length)card.append(details("查看原卷图像 · 核对识别",box));const edit=mk("div","correction"),ta=mk("textarea");ta.value=q.prompt;ta.setAttribute("aria-label","修正题干");const revise=mk("button",null,"按修正内容重新解析（调用模型）");const msg=mk("p","small");edit.append(ta,revise,msg);revise.onclick=async()=>{if(!configured){msg.textContent="请先配置模型。";return}if(busy)return;busy=true;revise.disabled=true;msg.textContent="正在使用修正后的题干重新解析…";try{const r=await fetch("/api/revise",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subject,question:q,corrected_prompt:ta.value,source_images:sourceImages(q),...providerConfig})});const j=await r.json();if(!r.ok)throw Error(typeof j.detail==="string"?j.detail:"重新解析失败");paper.questions=paper.questions.map(x=>x.id===q.id?j.question:x);history[q.id]=[];renderPaper(paper,true);selectQ(q.id,false)}catch(err){msg.textContent=err.message}finally{busy=false;revise.disabled=false}};card.append(details("识别有误？修正题干",edit))}
-const w=checked(q.widget);if(w){if(w.type==="ellipse"){const {a,b}=w.params,c=Math.sqrt(a*a-b*b),extra=mk("div","focusvalues");extra.append(mk("span",null,"长半轴 a = "+fmt(a)),mk("span",null,"短半轴 b = "+fmt(b)),mk("span",null,"离心率 e = "+fmt(c/a)));card.append(extra)}card.append(chemKinds.has(w.type)?chemWidget(w):w.type==="log_symmetry"?logWidget(w):widget(w))}else if(q.status==="pending")card.append(mk("p","subtext","保留了原题；配置模型后才会生成该题的 AI 解析。"));else card.append(mk("p","subtext","该题没有匹配到已支持的互动模型，以下是文字解析。"));
+const w=checked(q.widget);if(q.reason)card.append(mk("p","warning",q.reason));else if(w){if(w.type==="ellipse"){const {a,b}=w.params,c=Math.sqrt(a*a-b*b),extra=mk("div","focusvalues");extra.append(mk("span",null,"长半轴 a = "+fmt(a)),mk("span",null,"短半轴 b = "+fmt(b)),mk("span",null,"离心率 e = "+fmt(c/a)));card.append(extra)}card.append(chemKinds.has(w.type)?chemWidget(w):w.type==="log_symmetry"?logWidget(w):widget(w))}else if(q.status==="pending")card.append(mk("p","subtext","保留了原题；配置模型后才会生成该题的 AI 解析。"));else card.append(mk("p","subtext","该题没有匹配到已支持的互动模型，以下是文字解析。"));
 if(q.hint)card.append(details("先看一点提示",mathElement("p",null,q.hint)));
-if(q.steps.length){const inside=mk("div");const ol=mk("ol");for(const s of q.steps)ol.append(mathElement("li",null,s));inside.append(ol,mathElement("p","answer",q.answer));card.append(details("查看分步解析与答案",inside))}
+if(q.steps.length){const inside=mk("div");const ol=mk("ol");for(const s of q.steps)ol.append(mathElement("li",null,s));inside.append(ol,mathElement("p","answer",q.answer));const solution=details("查看分步解析与答案",inside);solution.ontoggle=()=>{if(solution.open)attempts.set(q,true)};card.append(solution)}
 if(q.status==="ai_unverified")card.append(mk("p","subtext","交互数值由组件计算；题意、AI 推导及组件匹配尚未逐题证明正确。请核对原卷。"));
-const foot=mk("div","qfoot");const ask=mk("button",null,"针对这题追问 ↗");ask.onclick=()=>{selectQ(q.id,false);$("chatInput").focus()};foot.append(ask);card.append(foot);const follow=mk("div","followups");follow.id="follow-"+q.id;for(const h of (history[q.id]||[])){follow.append(mk("div",h.role==="user"?"ask":"reply",h.content))}article.append(label,card,follow);$("thread").append(article)}
+const foot=mk("div","qfoot");const ask=mk("button","paper-ask","针对这题追问 ↗");ask.onclick=()=>{selectQ(q.id,false);$("chatInput").focus()};foot.append(lessonButton("从这题开始",()=>study(paper.questions.indexOf(q)),true),ask);card.append(foot);const follow=mk("div","followups");follow.id="follow-"+q.id;for(const h of (history[q.id]||[])){follow.append(mk("div",h.role==="user"?"ask":"reply",h.content))}article.append(label,card,follow);$("thread").append(article)}
 selectQ(paper.questions[0]?.id??"",false);const usage=paper.usage;const report=usage?`模型请求 ${usage.requests} 次 · ${usage.reported_requests}/${usage.requests} 次返回用量 · 已报告输入 ${usage.input_tokens} / 输出 ${usage.output_tokens} Token`:"";showAlert([...(paper.warnings||[]),report].filter(Boolean).join("\n"));}
 const axisColor="#b9c9e6", ink="#334c77", bright="#315def", mint="#089b91", amber="#e59335";
 const line=(x1,y1,x2,y2,color=axisColor,dash="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="1.8" ${dash?'stroke-dasharray="5 4"':''}/>`;
@@ -436,8 +491,9 @@ async function exportPaper(){
  const btn=$("exportTop");btn.disabled=true;const original=btn.textContent;btn.textContent="正在打包…";
  try{
  const doc=document.documentElement.cloneNode(true), q=x=>doc.querySelector("#"+x);
+ q("study").removeAttribute("open");
  // Clone only the static shell. Never serialize live provider config, form fields or unrelated papers/history.
- for(const id of ["thread","nav","mobileNav","alert","lessonThread","lessonStatus","lessonProgressText"])q(id).replaceChildren();
+ for(const id of ["study","thread","nav","mobileNav","alert","lessonThread","lessonStatus","lessonProgressText"])q(id).replaceChildren();
  q("lessonProgress").classList.add("hidden");q("lessonProgressBar").value=0;
  for(const input of doc.querySelectorAll("input,textarea")){input.removeAttribute("value");input.value="";if(input.tagName==="TEXTAREA")input.textContent=""}
  const mainScript=Array.from(doc.querySelectorAll("script")).find(el=>!el.src&&el.textContent.includes("const SAMPLE ="));
