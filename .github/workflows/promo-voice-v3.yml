@@ -1,0 +1,23 @@
+name: Render V3 narration
+on:
+  push:
+    branches: [promo-voice-v3]
+    paths: ['.github/workflows/promo-voice-v3.yml','demo/render_promo_v3_voice.py']
+permissions:
+  contents: read
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install edge-tts
+      - run: python demo/render_promo_v3_voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MathLab-V3-Xiaoxiao
+          path: voice/
+          retention-days: 7
