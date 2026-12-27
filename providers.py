@@ -4,6 +4,13 @@ from contextlib import contextmanager
 from urllib.parse import urlsplit
 import re, os
 
+class ModelHTTPError(ValueError):
+    def __init__(self, status):
+        self.status = status
+        self.stop_batches = status in (401, 402, 403, 429)
+        super().__init__(f"模型 API 返回 HTTP {status}；请检查模型名称、密钥、余额及接口地址。")
+
+
 PROVIDERS={
  'deepseek':{'label':'DeepSeek','model':'deepseek-flash','base':'https://api.deepseek.com','vision':True},
  'bailian_deepseek':{'label':'千问AI平台 DeepSeek V4.1 Flash','model':'deepseek-v4.1-flash','base':'https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1','vision':True},

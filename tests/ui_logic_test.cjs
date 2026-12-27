@@ -90,3 +90,26 @@ assert.deepEqual([...vm.runInContext(`(() => {
  const item={answer:'0.4'};
  return [studyResult(item,'0.5'),studyResult(item,'0.4'),studyResult({...item},'.4')];
 })()`,context)],['再想一想','答对了 · 非首次独立作答','首次作答正确']);
+
+const small=vm.runInContext('draw("binomial",{n:1,k:1},.004).metrics',context);
+assert.equal(Number(small[1][1]),.004);
+assert.equal(small[2][1],"0.40%");
+const tail=vm.runInContext('draw("binomial",{n:12,k:12},.01).metrics',context);
+assert.equal(parseFloat(tail[2][1]),1e-22);
+const underflow=vm.runInContext('draw("binomial",{n:12,k:12},1e-30).metrics',context);
+assert.equal(underflow[2][1],"1.000e-358%");
+console.log("PASS: 4 small-probability display checks.");
+
+for(const input of ["1/2","０．５","2 / 4","−1/-2","50%","½"]){
+ const [n,d]=context.reviewRatio(input);
+ assert.equal(2n*n,d);
+}
+for(const input of ["","0/0","1/0","2e4","Infinity","1/2/3","2+2","1 2","1½","²"])
+ assert.equal(context.reviewRatio(input),null);
+for(const id of ["area","t","chi","point","pair","f"]){
+ for(const hard of [0,1])for(let i=0;i<24;i++){
+   const task=context.reviewTask(id,hard,i);
+   assert.ok(context.reviewRatio(task[3]));
+ }
+}
+console.log("PASS: exact numeric review input and 288 exercise configurations.");

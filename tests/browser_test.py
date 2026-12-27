@@ -20,7 +20,7 @@ try:
         page.goto("http://127.0.0.1:8766/")
         page.wait_for_selector(".question")
         assert page.locator(".question").count()==5
-        assert page.locator("svg").count()==5
+        assert page.locator(".question .graph svg").count()==5
         def slider(q,v): page.locator(f"#q-{q} input[type=range]").evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",str(v))
         def metrics(q): return page.locator(f"#q-{q} .readout").inner_text()
         for angle in [0,45,90,160,270,360]:

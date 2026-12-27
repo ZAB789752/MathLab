@@ -89,7 +89,7 @@ try:
   slider(p,1,10);assert '7.00' in metrics(p,1) and '10.00 mL' in metrics(p,1)
   assert p.locator('#q-2 .widget').count()==0
   p.locator('#q-2 details').last.locator('summary').click();assert '缺少Ka' in p.locator('#q-2 .answer').inner_text()
-  p.locator('#q-1 .qfoot button').click();p.locator('#chatInput').fill('为什么等当点是10mL？');p.locator('#send').click()
+  p.locator('#q-1 .qfoot .paper-ask').click();p.locator('#chatInput').fill('为什么等当点是10mL？');p.locator('#send').click()
   p.wait_for_function("document.querySelector('#follow-1').textContent.includes('已收到当前题号')")
   assert '强一元酸' in api_calls[-1]['messages'][0]['content']
   assert 'TEST-MOCK' in api_calls[0]['model']

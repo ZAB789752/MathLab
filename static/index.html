@@ -34,7 +34,26 @@ button:active:not(:disabled){transform:translateY(0)}
 .export-mode #uploadTop,.export-mode #uploadSide,.export-mode #demoSide,.export-mode #challengeSide,.export-mode #challengeHero,.export-mode #sampleLink,.export-mode .subject-nav,.export-mode #visionTop,.export-mode .side>label{display:none!important}.export-mode #chatInput,.export-mode #send{display:none!important}.export-mode .paper-ask{display:none}
 
 .mode-nav{display:flex;gap:8px;margin-bottom:14px;padding:5px;border:1px solid var(--line);border-radius:14px;background:#fff}.mode-nav button{flex:1;background:transparent;color:#4d6084}.mode-nav button.active{background:var(--brand);color:white}.lesson-panel{display:none}.lesson-mode .lesson-panel{display:block}.lesson-mode .subject-nav,.lesson-mode .intro,.lesson-mode #thread,.lesson-mode #alert,.lesson-mode #chatForm,.lesson-mode #uploadTop,.lesson-mode #visionTop,.lesson-mode #uploadSide,.lesson-mode #demoSide,.lesson-mode #challengeSide,.lesson-mode #sampleLink,.lesson-mode .side>label,.lesson-mode .side h2,.lesson-mode #nav,.lesson-mode #mobileNav,.lesson-mode #pageRange{display:none!important}.lesson-mode .content{padding-bottom:45px}.lesson-mode #modelPanel{margin-bottom:20px}.lesson-start{margin-bottom:20px}.lesson-start h2,.lesson-plan h2,.lesson-step h2{margin:0 0 12px}.lesson-start .tag{font-size:12px;color:#3159d4;font-weight:800;letter-spacing:1px}.lesson-start-form{display:grid;grid-template-columns:1fr auto;gap:10px;margin:16px 0 8px;align-items:end}.lesson-start-form label{font-size:12px;display:grid;gap:4px;color:#50618a}.lesson-start-form input,.lesson-start-form select,.lesson-number{padding:10px 12px;background:#f9fbff;border:1px solid var(--line);border-radius:10px;font:inherit;width:100%;min-width:0}.lesson-start-form button{grid-column:1/-1}.lesson-progress{margin:16px 0;padding:13px;border:1px solid var(--line);border-radius:14px;background:white}.lesson-progress progress{width:100%;height:13px;accent-color:var(--teal);display:block;margin-bottom:6px}.lesson-plan,.lesson-step,.lesson-summary{margin:12px 0 28px;scroll-margin:90px;animation:rise .35s ease-out}.lesson-plan ol{padding-left:22px;margin:12px 0 0;columns:2}.lesson-explanation,.lesson-question{white-space:pre-wrap;overflow-wrap:anywhere}.lesson-quiz{padding:16px;background:#f7f9ff;border:1px solid var(--line);border-radius:14px;margin-top:18px}.lesson-question{font-weight:650;font-size:16px}.lesson-options{display:grid;gap:8px}.lesson-option{display:flex;gap:10px;align-items:center;padding:11px 12px;border:1px solid #dfe5f0;background:white;border-radius:10px;cursor:pointer;overflow-wrap:anywhere}.lesson-option:hover,.lesson-option.selected{background:#e8efff;border-color:#7899ef}.lesson-option input{accent-color:var(--brand);flex-shrink:0}.lesson-letter{color:#3159d4;font-size:12px;font-weight:700}.lesson-option span:last-child{min-width:0}.lesson-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.lesson-feedback:not(:empty){border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.lesson-pass,.lesson-wrong{font-weight:800;padding:6px 12px;border-radius:9px;display:inline-block}.lesson-pass{color:#08776b;background:#e4f6ed}.lesson-wrong{color:#9c4a18;background:#fff0dd}.lesson-note{background:#e8efff;border-radius:8px;padding:10px 12px;color:#364f83;white-space:pre-wrap}.lesson-summary-row{padding:10px 0;border-bottom:1px solid var(--line);margin:6px 0}.lesson-summary button{margin-top:16px}.lesson-ask{border-top:1px solid var(--line);margin-top:18px;padding-top:5px}.lesson-ask .lesson-start-form{grid-template-columns:1fr auto}.lesson-ask .lesson-start-form button{grid-column:auto}.lesson-ask .followups{margin-top:5px}.export-mode .mode-nav,.export-mode .lesson-start{display:none!important}.lesson-mode .top-right{flex-shrink:0}@media(max-width:630px){.lesson-start-form{grid-template-columns:1fr}.lesson-plan ol{columns:1}.lesson-quiz{padding:10px}.lesson-actions button{font-size:12px}.lesson-mode .topbar h1{max-width:48vw}.lesson-step{scroll-margin:65px}.lesson-mode .content{padding:12px 10px 50px}}
-#study{width:min(92vw,650px);max-height:85vh;margin:auto;border:0;border-radius:20px;padding:24px;color:inherit}#study::backdrop{background:#10203988}#study textarea{width:100%}#study button{margin:4px}</style>
+#study{width:min(92vw,650px);max-height:85vh;margin:auto;border:0;border-radius:20px;padding:24px;color:inherit}#study::backdrop{background:#10203988}#study textarea{width:100%}#study button{margin:4px}.reviewing .layout{grid-template-columns:minmax(0,1fr)}
+.reviewing .side{display:none}
+#review{display:none}
+.reviewing #review{display:block;line-height:1.65;overflow-wrap:anywhere}
+.reviewing .lesson-panel{display:none!important}
+#review h2,#review h3{margin:8px 0}
+#review label{display:block;margin:12px 0}
+#review select,#review input,#review textarea{display:block;width:100%;border:1px solid #bccce1;border-radius:10px;padding:11px;font:inherit;margin:10px 0;background:white;color:#172d49}
+#review button{margin:6px 7px 6px 0}
+#review progress{width:100%;accent-color:#126f69}
+#review summary{cursor:pointer;color:#1952ae}
+.rv-task,.rv-window,.rv-line{margin:14px 0;background:#f2f6fd;padding:16px;border-radius:14px}
+.rv-own{background:#dcf5ec;padding:10px 14px;border-radius:14px;margin-left:12%}
+.rv-band{margin:16px 0;background:#c7d6ea}
+.rv-band div{height:40px;background:#087d72;margin:auto}
+#review .rv-window input{padding:0;accent-color:#087d72}
+@media(max-width:540px){.mode-nav button{padding:9px 2px;font-size:13px}}
+.rv-square{position:relative;width:min(190px,85%);aspect-ratio:1;margin:14px auto;border:1px solid #1952ae;background:linear-gradient(135deg,#d7e4f7 49.6%,white 49.6% 50.4%,#087d72 50.4%)}
+.rv-square span{position:absolute;top:0;bottom:0;border-left:2px dashed #d85500}
+</style>
 </head>
 <body><dialog id="study" aria-label="逐题学习"></dialog>
 <div class="layout"><aside class="side"><div class="brand"><div class="brandmark" aria-label="MathLab logo"><svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
@@ -45,10 +64,10 @@ button:active:not(:disabled){transform:translateY(0)}
   <path d="M47 151C80 144 87 75 119 89C151 103 154 169 184 128C194 115 203 93 214 66" fill="none" stroke="#FFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="174" cy="138" r="15" fill="#25D9BD" stroke="#FFF" stroke-width="5"/>
 </svg>
-</div><div>MathLab<div class="small">理科互动试卷 Agent</div></div></div><button id="uploadSide" class="primary">＋ 导入试卷</button><button id="demoSide">⌘ 打开示例卷</button><button id="challengeSide">✦ 压轴函数挑战</button><a class="demo-link" href="/example.docx" id="sampleLink">↓ 下载测试用数学试卷</a><label class="small"><input type="checkbox" id="vision"> 多模态直接解题（自动用于 DeepSeek / Qwen）</label><h2>试卷题目 · INDEX</h2><nav id="nav"></nav><div class="sidefoot">本地工作台 · 原型 v0.5.1<br>图形是可计算组件，不执行 AI 生成的任意代码。</div></aside>
+</div><div>MathLab<div class="small">理科互动试卷 Agent</div></div></div><button id="uploadSide" class="primary">＋ 导入试卷</button><button id="demoSide">⌘ 打开示例卷</button><button id="challengeSide">✦ 压轴函数挑战</button><a class="demo-link" href="/example.docx" id="sampleLink">↓ 下载测试用数学试卷</a><label class="small"><input type="checkbox" id="vision"> 多模态直接解题（自动用于 DeepSeek / Qwen）</label><h2>试卷题目 · INDEX</h2><nav id="nav"></nav><div class="sidefoot">本地工作台 · v0.6.0<br>图形是可计算组件，不执行 AI 生成的任意代码。</div></aside>
 <main class="main"><header class="topbar"><h1 id="paperTitle">MathLab</h1><div class="top-right"><span id="mode" class="badge">离线示例</span><button id="visionTop" class="hidden" aria-pressed="false">识图关</button><button id="exportTop" title="保存当前题目和交互图形为独立 HTML">导出 HTML</button><button id="uploadTop">上传试卷</button></div></header><nav id="mobileNav" class="mobile-nav"></nav><div class="content">
-<nav class="mode-nav" aria-label="学习模式"><button id="paperModeBtn" class="active" aria-pressed="true">试卷解析</button><button id="lessonModeBtn" aria-pressed="false">微课学习</button></nav><nav class="subject-nav" aria-label="学科"><button data-subject="math" id="mathTab" class="active">∑ 数学</button><button data-subject="chemistry" id="chemTab">⚗ 化学</button></nav><section class="intro"><span class="tag">MATH LAB / 01</span><h2 id="introTitle">让一道题，变成一个实验。</h2><p id="introText">沿着原试卷题号学习。先动手操作图形，再打开提示和推导。每个交互组件都出现在 AI 对话里，不需要跳转到另一个页面。</p><button id="challengeHero" class="hero-cta">试试高考压轴函数 <span>↗</span></button><svg class="hero-wave" viewBox="0 0 280 140" aria-hidden="true"><path d="M0 102 C70 102 73 35 140 70 S210 112 280 22"/><path d="M0 120 C70 120 90 55 140 85 S210 125 280 40"/><circle cx="140" cy="70" r="5"/></svg></section>
-<details class="model-panel" id="modelPanel"><summary>⚙ 模型供应商 <span id="modelSummary" class="model-summary">离线 / 本机配置</span></summary><div class="model-grid"><label>选择供应商<select id="providerSelect"><option value="server">现有 .env / 离线示例</option><option value="deepseek">DeepSeek · Flash 视觉</option><option value="bailian_deepseek">千问AI平台 · DeepSeek V4.1 Flash</option><option value="qwen">Qwen · Qwen3-VL-Plus</option><option value="offline">仅离线，不调用 API</option></select></label><label id="keyRow" class="hidden">API Key<input id="providerKey" type="password" autocomplete="off" placeholder="只存于当前页面内存"></label><label id="baseRow" class="wide hidden">百炼控制台 Base URL<input id="providerBase" type="url" autocomplete="off" placeholder="https://你的工作区.cn-beijing.maas.aliyuncs.com/compatible-mode/v1" maxlength="250"></label><label class="wide">可选：仅解析 PDF / Word 指定页码（如 1-8，留空整卷）<input id="pageRange" type="text" placeholder="1-8" maxlength="20" autocomplete="off"></label><p class="subtext wide" id="providerHint">图像会通过你选择的模型供应商进行直接解析，可能产生费用，不上传给 MathLab 公共服务器。</p></div><div class="model-actions"><p class="small" id="providerStatus" role="status">不会在浏览器持久化密钥。每次导入/追问才发起模型请求。</p><button id="applyProvider" class="primary" type="button">应用选择</button></div></details><div id="alert" role="status"></div><div id="thread"></div><section class="lesson-panel" aria-label="微课学习"><div class="card lesson-start"><div class="tag">MICRO LESSON / 02</div><h2>一次一个知识点，学会再往下。</h2><p class="small">生成学习路线、分步讲解、交互练习和针对错因的补练。先做题，不提前公布答案。</p><form id="lessonForm" class="lesson-start-form"><label>学习主题<input id="lessonTopic" maxlength="500" required placeholder="例如：卡方、t、F 三大统计分布"></label><label>学习程度<select id="lessonLevel"><option>普通本科期末</option><option>高中基础</option><option>高中进阶</option><option>大学基础</option></select></label><button id="lessonGenerate" class="primary" type="submit">生成我的微课（调用模型）</button></form><button id="lessonDemo" type="button">离线体验：三大统计分布 ↗</button><p id="lessonStatus" class="small" role="status">离线示例无需 API。自由主题使用已配置供应商；作答在本机评分。</p></div><div id="lessonProgress" class="lesson-progress hidden"><progress id="lessonProgressBar" aria-label="学习进度" max="5" value="0"></progress><span id="lessonProgressText" class="small"></span></div><div id="lessonThread"></div></section>
+<nav class="mode-nav" aria-label="学习模式"><button id="paperModeBtn" class="active" aria-pressed="true">试卷解析</button><button id="lessonModeBtn" aria-pressed="false">微课学习</button><button id="reviewBtn" aria-pressed="false">对话复习</button></nav><nav class="subject-nav" aria-label="学科"><button data-subject="math" id="mathTab" class="active">∑ 数学</button><button data-subject="chemistry" id="chemTab">⚗ 化学</button></nav><section class="intro"><span class="tag">MATH LAB / 01</span><h2 id="introTitle">让一道题，变成一个实验。</h2><p id="introText">沿着原试卷题号学习。先动手操作图形，再打开提示和推导。每个交互组件都出现在 AI 对话里，不需要跳转到另一个页面。</p><button id="challengeHero" class="hero-cta">试试高考压轴函数 <span>↗</span></button><svg class="hero-wave" viewBox="0 0 280 140" aria-hidden="true"><path d="M0 102 C70 102 73 35 140 70 S210 112 280 22"/><path d="M0 120 C70 120 90 55 140 85 S210 125 280 40"/><circle cx="140" cy="70" r="5"/></svg></section>
+<details class="model-panel" id="modelPanel"><summary>⚙ 模型供应商 <span id="modelSummary" class="model-summary">离线 / 本机配置</span></summary><div class="model-grid"><label>选择供应商<select id="providerSelect"><option value="server">现有 .env / 离线示例</option><option value="deepseek">DeepSeek · Flash 视觉</option><option value="bailian_deepseek">千问AI平台 · DeepSeek V4.1 Flash</option><option value="qwen">Qwen · Qwen3-VL-Plus</option><option value="offline">仅离线，不调用 API</option></select></label><label id="keyRow" class="hidden">API Key<input id="providerKey" type="password" autocomplete="off" placeholder="只存于当前页面内存"></label><label id="baseRow" class="wide hidden">百炼控制台 Base URL<input id="providerBase" type="url" autocomplete="off" placeholder="https://你的工作区.cn-beijing.maas.aliyuncs.com/compatible-mode/v1" maxlength="250"></label><label class="wide">可选：仅解析 PDF / Word 指定页码（如 1-8，留空整卷）<input id="pageRange" type="text" placeholder="1-8" maxlength="20" autocomplete="off"></label><p class="subtext wide" id="providerHint">图像会通过你选择的模型供应商进行直接解析，可能产生费用，不上传给 MathLab 公共服务器。</p></div><div class="model-actions"><p class="small" id="providerStatus" role="status">不会在浏览器持久化密钥。每次导入/追问才发起模型请求。</p><button id="applyProvider" class="primary" type="button">应用选择</button></div></details><div id="alert" role="status"></div><div id="thread"></div><section id="review" class="card" aria-label="对话复习"></section><section class="lesson-panel" aria-label="微课学习"><div class="card lesson-start"><div class="tag">MICRO LESSON / 02</div><h2>一次一个知识点，学会再往下。</h2><p class="small">生成学习路线、分步讲解、交互练习和针对错因的补练。先做题，不提前公布答案。</p><form id="lessonForm" class="lesson-start-form"><label>学习主题<input id="lessonTopic" maxlength="500" required placeholder="例如：卡方、t、F 三大统计分布"></label><label>学习程度<select id="lessonLevel"><option>普通本科期末</option><option>高中基础</option><option>高中进阶</option><option>大学基础</option></select></label><button id="lessonGenerate" class="primary" type="submit">生成我的微课（调用模型）</button></form><button id="lessonDemo" type="button">离线体验：三大统计分布 ↗</button><p id="lessonStatus" class="small" role="status">离线示例无需 API。自由主题使用已配置供应商；作答在本机评分。</p></div><div id="lessonProgress" class="lesson-progress hidden"><progress id="lessonProgressBar" aria-label="学习进度" max="5" value="0"></progress><span id="lessonProgressText" class="small"></span></div><div id="lessonThread"></div></section>
 </div></main></div>
 <form class="composer" id="chatForm"><div class="composer-inner"><span class="badge" id="target">第1题</span><input id="chatInput" autocomplete="off" placeholder="针对当前题目继续追问…" maxlength="2000"><button class="primary" id="send" type="submit">发送 ↑</button></div><div class="small" id="chatNote">离线示例：可展开提示和分步解析；配置模型后可继续追问。</div></form>
 <input type="file" id="file" class="hidden" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg">
@@ -308,7 +327,7 @@ function study(index,extra=false){
  if(!panel.open)panel.showModal();
  panel.scrollTop=0;
 }
-function renderPaper(paper,keepHistory=false){state=paper;paperCache[subject]=paper;if(!keepHistory)histories[subject]={};history=histories[subject];$("paperTitle").textContent=paper.title;$("thread").replaceChildren();setupNav();const msg=mk("div","paper-msg");msg.append(mk("div","userbubble","📎 "+paper.title+"\n帮我按题号讲解这份试卷，我想自己操作图形。"));$("thread").append(msg);const pm=mk("div","paper-meta");pm.append(mk("span","badge",paper.questions.length+" 道主问题"));if(paper.analysis_mode==="multimodal_direct")pm.append(mk("span","badge ok","原卷多模态解析 · "+paper.batch_count+" 批"),mk("span","badge warn","AI 解析待核对"));if(paper.analysis_mode==="multimodal_direct")$("thread").append(pm);
+function renderPaper(paper,keepHistory=false){state=paper;paperCache[subject]=paper;if(!keepHistory)histories[subject]={};history=histories[subject];$("paperTitle").textContent=paper.title;$("thread").replaceChildren();setupNav();const msg=mk("div","paper-msg");msg.append(mk("div","userbubble","📎 "+paper.title+"\n帮我按题号讲解这份试卷，我想自己操作图形。"));$("thread").append(msg);const pm=mk("div","paper-meta");pm.append(mk("span","badge",paper.questions.length+" 道主问题"));if(paper.analysis_mode==="multimodal_direct")pm.append(mk("span","badge ok","原卷多模态解析 · 已尝试 "+paper.batch_count+"/"+(paper.planned_batches??paper.batch_count)+" 批"),mk("span","badge warn","AI 解析待核对"));if(paper.analysis_mode==="multimodal_direct")$("thread").append(pm);
 for(const q of paper.questions){const article=mk("article","question");article.id="q-"+q.id;const label=mk("div","assistant-label");label.append(mk("span","avatar","∿"),mk("span",null,"MathLab · 题目解析"));const card=mk("section","card");const head=mk("div","question-head");const title=mk("div");title.append(mk("div","number","QUESTION "+q.number),mk("h2",null,q.title));const status=q.status==="verified"?[q.numeric?"已核算":"示例已核算","badge ok"]:q.status==="ai_unverified"?["AI 解析·待核对","badge warn"]:q.reason?["条件待核对","badge warn"]:["等待解析","badge warn"];head.append(title,mk("span",status[1],status[0]));card.append(head,mathElement("div","prompt",q.prompt));if(q.source)card.append(mk("div","source",q.source));
 if(paper.source_pages&&Array.isArray(q.source_views)){const box=mk("div");for(const i of q.source_views){const src=paper.source_pages[String(i)];if(!src||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(src.url))continue;box.append(mk("p","small",src.label));const img=mk("img","source-page");img.src=src.url;img.alt=src.label;img.loading="lazy";box.append(img)}if(box.children.length)card.append(details("查看原卷图像 · 核对识别",box));const edit=mk("div","correction"),ta=mk("textarea");ta.value=q.prompt;ta.setAttribute("aria-label","修正题干");const revise=mk("button",null,"按修正内容重新解析（调用模型）");const msg=mk("p","small");edit.append(ta,revise,msg);revise.onclick=async()=>{if(!configured){msg.textContent="请先配置模型。";return}if(busy)return;busy=true;revise.disabled=true;msg.textContent="正在使用修正后的题干重新解析…";try{const r=await fetch("/api/revise",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subject,question:q,corrected_prompt:ta.value,source_images:sourceImages(q),...providerConfig})});const j=await r.json();if(!r.ok)throw Error(typeof j.detail==="string"?j.detail:"重新解析失败");paper.questions=paper.questions.map(x=>x.id===q.id?j.question:x);history[q.id]=[];renderPaper(paper,true);selectQ(q.id,false)}catch(err){msg.textContent=err.message}finally{busy=false;revise.disabled=false}};card.append(details("识别有误？修正题干",edit))}
 const w=checked(q.widget);if(q.reason)card.append(mk("p","warning",q.reason));else if(w){if(w.type==="ellipse"){const {a,b}=w.params,c=Math.sqrt(a*a-b*b),extra=mk("div","focusvalues");extra.append(mk("span",null,"长半轴 a = "+fmt(a)),mk("span",null,"短半轴 b = "+fmt(b)),mk("span",null,"离心率 e = "+fmt(c/a)));card.append(extra)}card.append(chemKinds.has(w.type)?chemWidget(w):w.type==="log_symmetry"?logWidget(w):widget(w))}else if(q.status==="pending")card.append(mk("p","subtext","保留了原题；配置模型后才会生成该题的 AI 解析。"));else card.append(mk("p","subtext","该题没有匹配到已支持的互动模型，以下是文字解析。"));
@@ -323,6 +342,10 @@ const dot=(x,y,color=bright,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${
 const label=(x,y,v,color=ink)=>`<text x="${x}" y="${y}" font-size="12" font-weight="600" fill="${color}">${v}</text>`;
 function coord(limitX,limitY,cx=180,cy=135){const s=Math.min(148/limitX,105/limitY),X=x=>cx+x*s,Y=y=>cy-y*s;let grid="";const step=Math.max(1,Math.ceil(Math.max(limitX,limitY)/6));for(let i=-Math.floor(limitX/step)*step;i<=limitX;i+=step){if(i)grid+=line(X(i),10,X(i),250,"#e8edf7")}for(let i=-Math.floor(limitY/step)*step;i<=limitY;i+=step){if(i)grid+=line(10,Y(i),350,Y(i),"#e8edf7")}return {s,X,Y,grid:grid+line(10,cy,350,cy)+line(cx,8,cx,255)+label(337,cy-7,"x")+label(cx+6,21,"y")}}
 function plotPath(fn,min,max,X,Y){let d="";for(let i=0;i<=120;i++){const x=min+(max-min)*i/120,y=fn(x);d+=(i?" L":"M")+X(x).toFixed(2)+" "+Y(y).toFixed(2)}return `<path d="${d}" fill="none" stroke="${bright}" stroke-width="2.5"/>`}
+function probabilityText(value){
+ const rounded=value.toFixed(2);
+ return value>0 && rounded==="0.00" ? value.toExponential(3) : rounded;
+}
 function draw(type,p,v){
  if(type==="ellipse"){const {a,b}=p,c=Math.sqrt(a*a-b*b),t=v*Math.PI/180,x=a*Math.cos(t),y=b*Math.sin(t),d1=Math.hypot(x+c,y),d2=Math.hypot(x-c,y),{X,Y,s,grid}=coord(a*1.25,b*1.3);return {svg:grid+`<ellipse cx="${X(0)}" cy="${Y(0)}" rx="${a*s}" ry="${b*s}" fill="#eaf0ff" fill-opacity=".7" stroke="${bright}" stroke-width="2.5"/>`+line(X(-c),Y(0),X(x),Y(y),mint)+line(X(c),Y(0),X(x),Y(y),amber)+dot(X(-c),Y(0),mint)+dot(X(c),Y(0),amber)+dot(X(x),Y(y))+label(X(-c)-16,Y(0)+18,"F₁")+label(X(c)+5,Y(0)+18,"F₂")+label(clamp(X(x)+7,12,339),clamp(Y(y)-8,14,247),"P",bright), metrics:[["动点 P",fmt(x)+", "+fmt(y)],["PF₁",fmt(d1)],["PF₂",fmt(d2)],["距离和",fmt(d1+d2)]]}}
  if(type==="quadratic"||type==="parabola_tangent"){const isQ=type==="quadratic",a=isQ?p.a:1/(2*p.p),b=isQ?p.b:0,c=isQ?p.c:0,fn=x=>a*x*x+b*x+c,center=isQ?-b/(2*a):0,x=v,y=fn(x),m=2*a*x+b;const left=center-Math.max(4,Math.abs(p.x-center)+2),right=center+Math.max(4,Math.abs(p.x-center)+2);const low=Math.min(fn(left),fn(right),fn(center),fn(v),0),high=Math.max(fn(left),fn(right),fn(center),fn(v),0),yMid=(low+high)/2;const scale=Math.min(145/((right-left)/2),100/Math.max(1,(high-low)/2)),X=z=>180+(z-center)*scale,Y=z=>135-(z-yMid)*scale;let svg=line(10,clamp(Y(0),9,254),350,clamp(Y(0),9,254))+line(clamp(X(0),10,350),8,clamp(X(0),10,350),254)+label(333,clamp(Y(0)-7,14,249),"x")+label(clamp(X(0)+5,15,335),20,"y")+plotPath(fn,left,right,X,Y)+dot(X(x),Y(y))+label(clamp(X(x)+8,12,330),clamp(Y(y)-8,14,245),"P",bright);
@@ -330,7 +353,15 @@ function draw(type,p,v){
  else{svg+=dot(X(center),Y(fn(center)),mint)+label(clamp(X(center)+7,12,322),clamp(Y(fn(center))-8,14,248),"顶点",mint)}
  return {svg,metrics:isQ?[["当前 x",fmt(x)],["当前 f(x)",fmt(y)],["顶点 y",fmt(fn(center))]]:[["当前 x",fmt(x)],["切点 y",fmt(y)],["切线斜率",fmt(m)],["截距",fmt(y-m*x)]]}}
  if(type==="circle_chord"){const r=p.r,k=v,l=Math.sqrt(Math.max(0,r*r-k*k)),{X,Y,s,grid}=coord(r*1.3,r*1.3);return {svg:grid+`<circle cx="${X(0)}" cy="${Y(0)}" r="${r*s}" fill="#eaf0ff" stroke="${bright}" stroke-width="2.5"/>`+line(X(-l),Y(k),X(l),Y(k),mint)+line(X(0),Y(0),X(l),Y(k),amber)+line(X(0),Y(0),X(0),Y(k),ink,"dash")+dot(X(-l),Y(k),mint)+dot(X(l),Y(k),mint)+label(X(-l)-16,Y(k)-9,"A")+label(X(l)+5,Y(k)-9,"B"),metrics:[["半径",fmt(r)],["圆心距",fmt(Math.abs(k))],["半弦",fmt(l)],["弦长",fmt(2*l)]]}}
- const n=p.n,k=p.k,prob=v,fact=n=>{let z=1;for(let i=2;i<=n;i++)z*=i;return z},pr=i=>fact(n)/fact(i)/fact(n-i)*prob**i*(1-prob)**(n-i),barWidth=310/(n+1),svg=line(23,238,343,238)+Array.from({length:n+1},(_,i)=>{const h=190*pr(i),x=26+i*barWidth;return `<rect x="${x}" y="${238-h}" width="${Math.max(8,barWidth-8)}" height="${h}" rx="4" fill="${i===k?mint:"#899ff0"}"/>`+label(x+2,252,i)}).join("");return {svg,metrics:[["试验次数",n+" 次"],["成功概率 p",fmt(prob)],["P(X="+k+")",(pr(k)*100).toFixed(2)+"%"]]}
+ const n=p.n,k=p.k,prob=v,fact=n=>{let z=1;for(let i=2;i<=n;i++)z*=i;return z},pr=i=>fact(n)/fact(i)/fact(n-i)*prob**i*(1-prob)**(n-i),barWidth=310/(n+1),svg=line(23,238,343,238)+Array.from({length:n+1},(_,i)=>{const h=190*pr(i),x=26+i*barWidth;return `<rect x="${x}" y="${238-h}" width="${Math.max(8,barWidth-8)}" height="${h}" rx="4" fill="${i===k?mint:"#899ff0"}"/>`+label(x+2,252,i)}).join("");
+ // Compute the exponent separately when the probability is below double precision.
+ let percent=probabilityText(pr(k)*100);
+ if(prob>0 && prob<1 && pr(k)<1e-300){
+   const log=2+Math.log10(fact(n)/fact(k)/fact(n-k))+k*Math.log10(prob)+(n-k)*Math.log10(1-prob);
+   const exponent=Math.floor(log), mantissa=(10**(log-exponent)).toFixed(3);
+   percent=mantissa==="10.000" ? "1.000e"+(exponent+1) : mantissa+"e"+exponent;
+ }
+ return {svg,metrics:[["试验次数",n+" 次"],["成功概率 p",probabilityText(prob)],["P(X="+k+")",percent+"%"]]}
 }
 function widget(w){const p=w.params,type=w.type;const names={ellipse:["焦点距离实验","角度 θ",0,360,1,45,"°","先改变角度，看看两段距离的总和有没有变化。"],quadratic:["二次函数实验","动点 x",-Math.max(4,Math.abs(p.x+p.b/(2*p.a))+2)-p.b/(2*p.a),Math.max(4,Math.abs(p.x+p.b/(2*p.a))+2)-p.b/(2*p.a),.05,p.x,"","拖动曲线上的观察点，找到顶点。"],parabola_tangent:["切线斜率实验","切点 x",-Math.max(4,Math.abs(p.x??0)+2),Math.max(4,Math.abs(p.x??0)+2),.05,p.x,"","观察不同切点的斜率；原题以初始位置为准。"],circle_chord:["圆与弦长实验","直线高度 k",-p.r,p.r,p.r/100,p.k,"","改变高度进行拓展探索；原题的直线以初始值为准。"],binomial:["概率分布实验","成功概率 p",0,1,.01,p.p,"","改变成功概率进行拓展探索；原题以初始概率为准。"]};
 const [name,ctrl,min,max,step,initial,unit,note]=names[type];const block=mk("div","widget"),head=mk("div","widget-head");head.append(mk("span",null,"◉ "+name),mk("span","badge ok","实时交互"));const inner=mk("div","widget-inner"),graph=mk("div","graph"),side=mk("div","controls"),svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 360 265");svg.setAttribute("role","img");svg.setAttribute("aria-label",name);graph.append(svg);const lab=mk("label",null,ctrl),value=mk("span","control-val");const input=mk("input");input.type="range";input.min=min;input.max=max;input.step="any";input.value=initial;input.setAttribute("aria-label",ctrl);lab.append(value);const metrics=mk("div","readout");side.append(lab,input,metrics,mk("p","widget-note",note));inner.append(graph,side);const actions=mk("div","widget-actions"),reset=mk("button",null,"恢复原题设定");actions.append(reset);block.append(head,inner,actions);
@@ -487,19 +518,21 @@ function syncVision(){const b=$("visionTop");b.textContent=$("vision").checked?"
 $("file").onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>15*1024*1024){showAlert("文件超过15 MB，请拆分。");return}if(busy)return;busy=true;$("uploadSide").disabled=$("uploadTop").disabled=true;showAlert("正在解析 "+file.name+"，如果配置了 AI 将逐批生成解析……","loader");window.scrollTo(0,0);try{const f=new FormData;f.append("file",file);f.append("subject",subject);if(vision&&$("vision").checked&&$("pageRange").value.trim())f.append("page_range",$("pageRange").value.trim());for(const [k,v] of Object.entries(providerConfig))f.append(k,v);f.append("use_vision",String($("vision").checked||(/\.(png|jpe?g)$/i.test(file.name)&&vision)));const r=await fetch("/api/import",{method:"POST",body:f});const j=await r.json();if(!r.ok)throw Error(j.detail||"导入失败");if(j.usage&&j.usage.reported_requests>0){providerResponded=true;refreshProviderUI()}renderPaper(j)}catch(e){showAlert(e.message)}finally{busy=false;$("uploadSide").disabled=$("uploadTop").disabled=false;$("file").value=""}};
 $("chatForm").onsubmit=async e=>{e.preventDefault();const q=state.questions.find(q=>q.id===active),message=$("chatInput").value.trim();if(!q||!message)return;const id=q.id,reqSubject=subject,reqHistory=history,follow=$("follow-"+id);follow.append(mk("div","ask",message));$("chatInput").value="";const reply=mk("div","reply",configured?"正在思考…":"离线演示：不能实时追问。请先打开本题的提示或分步解析；配置模型后可对本题继续对话。");follow.append(reply);if(!configured){reply.scrollIntoView({behavior:"smooth",block:"center"});return}$("send").disabled=true;try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subject:reqSubject,question:q,message,history:reqHistory[id]||[],source_images:sourceImages(q),...providerConfig})});const j=await r.json();if(!r.ok)throw Error(j.detail||"回答失败");reply.textContent=j.answer;(reqHistory[id]??=[]).push({role:"user",content:message},{role:"assistant",content:j.answer})}catch(err){reply.textContent=err.message}finally{$("send").disabled=false;reply.scrollIntoView({behavior:"smooth",block:"center"})}};
 async function exportPaper(){
- if(learningMode&&!lessonCourse){$("lessonStatus").textContent="请先开始一套微课，再导出。";return}
+ if(reviewing&&!review){$('review').append(mk('p','small','请先开始训练。'));return}
+ if(!reviewing&&learningMode&&!lessonCourse){$("lessonStatus").textContent="请先开始一套微课，再导出。";return}
  const btn=$("exportTop");btn.disabled=true;const original=btn.textContent;btn.textContent="正在打包…";
  try{
  const doc=document.documentElement.cloneNode(true), q=x=>doc.querySelector("#"+x);
+ q("exportTop").disabled=false;q("exportTop").textContent=original;
  q("study").removeAttribute("open");
  // Clone only the static shell. Never serialize live provider config, form fields or unrelated papers/history.
- for(const id of ["study","thread","nav","mobileNav","alert","lessonThread","lessonStatus","lessonProgressText"])q(id).replaceChildren();
+ for(const id of ["review","study","thread","nav","mobileNav","alert","lessonThread","lessonStatus","lessonProgressText"])q(id).replaceChildren();
  q("lessonProgress").classList.add("hidden");q("lessonProgressBar").value=0;
  for(const input of doc.querySelectorAll("input,textarea")){input.removeAttribute("value");input.value="";if(input.tagName==="TEXTAREA")input.textContent=""}
  const mainScript=Array.from(doc.querySelectorAll("script")).find(el=>!el.src&&el.textContent.includes("const SAMPLE ="));
  if(!mainScript)throw Error("无法找到工作台脚本。");
  // Exported state is data, not executable model output. Escape script terminators.
- const snapshot=JSON.stringify(learningMode&&lessonCourse?{lesson:lessonCourse}:{paper:state,subject}).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+ const snapshot=JSON.stringify(reviewing?{review:{stage:review.stage,level:review.level}}:learningMode&&lessonCourse?{lesson:lessonCourse}:{paper:state,subject}).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
  const sentinel="/* EXPORT_DATA */";let code=mainScript.textContent.replace(/^\/\* EXPORT_DATA \*\/[\s\S]*?\/\* END_EXPORT_DATA \*\//,"");
  mainScript.textContent=sentinel+"\nconst EXPORTED_PAPER="+snapshot+";\n/* END_EXPORT_DATA */\n"+code;
  // Bundle local KaTeX assets when served by MathLab. A file:// demo may be blocked from reading
@@ -516,14 +549,19 @@ async function exportPaper(){
  const inline=document.createElement("style");inline.textContent=style;css.replaceWith(inline);
  }catch{css.remove()}}
  const html="<!DOCTYPE html>\n<!-- Bundled KaTeX license:\n"+"The MIT License (MIT)\n\nCopyright (c) 2013-2020 Khan Academy and other contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"+"\n-->\n"+doc.outerHTML;const url=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
- const a=document.createElement("a");a.href=url;a.download="MathLab-"+((learningMode?lessonCourse?.title:state.title)||"互动解析").replace(/[\\/:*?"<>|]/g,"-")+".html";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);const title=$("paperTitle"),normal=title.textContent;title.textContent=normal+" · HTML 导出成功";setTimeout(()=>{if(title.textContent===normal+" · HTML 导出成功")title.textContent=normal},6000);
+ const a=document.createElement("a");a.href=url;a.download="MathLab-"+((reviewing?"概率论训练":learningMode?lessonCourse?.title:state.title)||"互动解析").replace(/[\\/:*?"<>|]/g,"-")+".html";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);const title=$("paperTitle"),normal=title.textContent;title.textContent=normal+" · HTML 导出成功";setTimeout(()=>{if(title.textContent===normal+" · HTML 导出成功")title.textContent=normal},6000);
  }catch(err){showAlert("导出失败："+err.message)}finally{btn.disabled=false;btn.textContent=original}
 }
 $("exportTop").onclick=exportPaper;
 
 function openChallenge(){if(busy)return;if(subject!=="math")setSubject("math");renderPaper(structuredClone(CHALLENGE));window.scrollTo(0,0)}
 $("challengeSide").onclick=$("challengeHero").onclick=openChallenge;
-function activateExported(){if(typeof EXPORTED_PAPER!=="undefined"){if(EXPORTED_PAPER.lesson){lessonExported=true;setLearningMode(true);document.body.classList.add("export-mode");$("mode").textContent="离线微课";$("modelPanel").classList.add("hidden");startLesson(EXPORTED_PAPER.lesson,EXPORTED_PAPER.lesson.title);return}document.body.classList.toggle("lesson-mode",false);const {paper,subject:sub}=EXPORTED_PAPER;paperCache[sub]=paper;setSubject(sub);document.body.classList.add("export-mode");$("mode").textContent="离线导出";$("modelPanel").classList.add("hidden");$("chatNote").textContent="离线导出：图形可操作，实时追问需返回原工作台。";}else{setSubject("math");status();}}
+function activateExported(){if(typeof EXPORTED_PAPER!=="undefined"){if(EXPORTED_PAPER.review){
+ document.body.classList.add('export-mode');$('modelPanel').classList.add('hidden');
+ $('mode').textContent='离线复习';openReview();
+ beginReview(EXPORTED_PAPER.review.stage,EXPORTED_PAPER.review.level);return
+}
+if(EXPORTED_PAPER.lesson){lessonExported=true;setLearningMode(true);document.body.classList.add("export-mode");$("mode").textContent="离线微课";$("modelPanel").classList.add("hidden");startLesson(EXPORTED_PAPER.lesson,EXPORTED_PAPER.lesson.title);return}document.body.classList.toggle("lesson-mode",false);const {paper,subject:sub}=EXPORTED_PAPER;paperCache[sub]=paper;setSubject(sub);document.body.classList.add("export-mode");$("mode").textContent="离线导出";$("modelPanel").classList.add("hidden");$("chatNote").textContent="离线导出：图形可操作，实时追问需返回原工作台。";}else{setSubject("math");status();}}
 // Micro-course: one lesson and one active exercise at a time; no arbitrary model code.
 const makeChoice=(prompt,options,correct,feedback,hint,explanation)=>({type:'choice',prompt,options,correct,feedback,hint,explanation});
 const makeNumeric=(prompt,answer,tolerance,hint,explanation)=>({type:'numeric',prompt,answer,tolerance,hint,explanation});
@@ -545,7 +583,10 @@ function lgamma(z){let x=.9999999999998099;const c=[676.5203681218851,-1259.1392
 function density(f,x,a,b){if(f===1)return Math.exp(lgamma((a+1)/2)-lgamma(a/2)-.5*Math.log(a*Math.PI)-(a+1)/2*Math.log1p(x*x/a));if(x<=0)return 0;if(f===0)return Math.exp((a/2-1)*Math.log(x)-x/2-a/2*Math.log(2)-lgamma(a/2));const r=a/b;return Math.exp(lgamma((a+b)/2)-lgamma(a/2)-lgamma(b/2)+a/2*Math.log(r)+(a/2-1)*Math.log(x)-(a+b)/2*Math.log1p(r*x));}
 function distributionWidget(p){const box=mk('section','widget lesson-density'),head=mk('div','widget-head',['卡方密度曲线','t 密度曲线','F 密度曲线'][p.family]+' · 拖动自由度'),body=mk('div','widget-inner'),graph=mk('div','graph'),ctrl=mk('div','controls'),a=mk('input'),b=mk('input'),metrics=mk('div','readout');box.append(head,body);body.append(graph,ctrl);for(const [el,v,name] of [[a,p.df1,'自由度 '+(p.family===2?'m':'ν')],[b,p.df2,'分母自由度 n']]){el.type='range';el.min=3;el.max=30;el.step=1;el.value=v;el.setAttribute('aria-label',name);if(el===b&&p.family!==2)continue;ctrl.append(mk('label',null,name),el);el.addEventListener('input',drawCurve)}ctrl.append(metrics,mk('p','widget-note','显示概率密度而非单点概率；曲线范围按自由度自动调整。'));function drawCurve(){const n=Number(a.value),m=Number(b.value),f=p.family,lo=f===1?-5:0,hi=f===0?n+5*Math.sqrt(2*n):f===1?5:6,vs=Array.from({length:251},(_,i)=>[lo+(hi-lo)*i/250,density(f,lo+(hi-lo)*i/250,n,m)]),max=Math.max(...vs.map(v=>v[1]))*1.1;const X=x=>36+(x-lo)/(hi-lo)*285,Y=y=>188-y/max*155;const path=vs.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(2)+' '+Y(y).toFixed(2)).join(' ');graph.innerHTML=`<svg viewBox="0 0 350 220" role="img" aria-label="概率密度曲线"><line x1="36" y1="188" x2="328" y2="188" stroke="#95a8c8"/><line x1="36" y1="25" x2="36" y2="188" stroke="#95a8c8"/><path d="${path} L321 188 L36 188 Z" fill="#dce7ff"/><path d="${path}" fill="none" stroke="#335cdb" stroke-width="2.5"/><text x="36" y="207" font-size="11" fill="#476080">${lo}</text><text x="300" y="207" font-size="11" fill="#476080">${hi.toFixed(1)}</text></svg>`;metrics.replaceChildren(mk('div','metric','自由度：'+n+(f===2?', '+m:'')),mk('div','metric','数学期望：'+(f===0?n:f===1?0:(m/(m-2)).toFixed(3))))}drawCurve();return box;}
 function lessonGraph(w){const p=distributionParams(w);if(p)return distributionWidget(p);const safe=checked(w);if(!safe||chemKinds.has(safe.type))return null;return safe.type==='log_symmetry'?logWidget(safe):widget(safe);}
-function setLearningMode(on){if(busy)return;learningMode=on;document.body.classList.toggle('lesson-mode',on);$('lessonModeBtn').classList.toggle('active',on);$('paperModeBtn').classList.toggle('active',!on);$('lessonModeBtn').setAttribute('aria-pressed',String(on));$('paperModeBtn').setAttribute('aria-pressed',String(!on));$('paperTitle').textContent=on?(lessonCourse?.title||'MathLab · 微课模式'):state.title;window.scrollTo(0,0);}
+function setLearningMode(on){if(busy)return;
+ reviewing=false;document.body.classList.toggle('reviewing',false);
+ $('reviewBtn').classList.toggle('active',false);$('reviewBtn').setAttribute('aria-pressed','false');
+ learningMode=on;document.body.classList.toggle('lesson-mode',on);$('lessonModeBtn').classList.toggle('active',on);$('paperModeBtn').classList.toggle('active',!on);$('lessonModeBtn').setAttribute('aria-pressed',String(on));$('paperModeBtn').setAttribute('aria-pressed',String(!on));$('paperTitle').textContent=on?(lessonCourse?.title||'MathLab · 微课模式'):state.title;window.scrollTo(0,0);}
 function lessonProgress(){const total=lessonCourse.steps.length,passed=lessonRecords.filter(r=>r.passed).length,done=lessonRecords.filter(r=>r.done).length,first=lessonRecords.filter(r=>r.firstCorrect).length;const bar=$('lessonProgressBar');bar.max=total;bar.value=done;$('lessonProgressText').textContent=`已完成 ${done}/${total} · 答对 ${passed} · 首次答对 ${first}`;}
 function lessonButton(text,fn,primary=false){const b=mk('button',primary?'primary':null,text);b.type='button';b.onclick=fn;return b;}
 function startLesson(course,topic){if(!validateLessonCourse(course))throw Error('微课数据结构无效。');lessonCourse=structuredClone(course);lessonRecords=course.steps.map(s=>({concept:s.concept,done:false,passed:false,firstCorrect:false,attempts:0,helped:false}));lessonIndex=0;lessonActive=null;$('lessonThread').replaceChildren();$('lessonProgress').classList.toggle('hidden',false);$('paperTitle').textContent=course.title;const message=mk('div','paper-msg');message.append(mk('div','userbubble',topic||course.title));$('lessonThread').append(message);const intro=mk('section','card lesson-plan');intro.append(mk('div','assistant-label','MathLab · 学习路线'),mk('h2',null,course.title),mk('p','small',course.status==='verified'?'离线人工校算示例':'AI 生成课程与答案均待核对 · 不代表真实掌握程度'));const ol=mk('ol');for(const s of course.steps)ol.append(mk('li',null,s.title));intro.append(ol);$('lessonThread').append(intro);lessonProgress();renderLessonStep();}
@@ -561,6 +602,214 @@ function renderPractice(card,q,remedial){const idx=lessonIndex,r=lessonRecords[i
 $('lessonModeBtn').onclick=()=>setLearningMode(true);$('paperModeBtn').onclick=()=>setLearningMode(false);
 $('lessonDemo').onclick=()=>{if(!busy)startLesson(DISTRIBUTION_COURSE,'复习卡方、t、F 三大统计分布，普通本科期末难度。')};
 $('lessonForm').onsubmit=async e=>{e.preventDefault();if(busy||lessonExported)return;const topic=$('lessonTopic').value.trim(),level=$('lessonLevel').value;if(!topic)return;const note=$('lessonStatus');if(!configured){note.textContent='请展开模型供应商并应用 API 配置，或者点击离线示例。';return}busy=true;$('lessonGenerate').disabled=$('lessonDemo').disabled=true;note.textContent='正在生成 3–6 小节及补练题，可能产生 API 费用…';try{const r=await fetch('/api/lesson',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic,level,...providerConfig})}),j=await r.json();if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:'生成微课失败');startLesson(j.course,topic);const u=j.usage;note.textContent=u?`模型请求 ${u.requests} 次 · 已报告输入 ${u.input_tokens} / 输出 ${u.output_tokens} Token（${u.reported_requests}/${u.requests} 次报告用量）`:'已生成 · 供应商未报告用量';if(u?.reported_requests){providerResponded=true;refreshProviderUI()}}catch(err){note.textContent=err.message}finally{busy=false;$('lessonGenerate').disabled=$('lessonDemo').disabled=false}};
+
+// Probability review. Persist only exercise identifiers and learning outcomes.
+function reviewRatio(raw){
+ // Compatibility normalization must not turn a mixed number like 1½ into 11/2.
+ if(!/^[０-９0-9＋－+−％%／/⁄．.\s-]+$/.test(raw)&&!/^\s*[½¼¾⅛⅜⅝⅞]\s*$/.test(raw))return null;
+ const s=raw.normalize('NFKC').trim().replace(/−/g,'-').replace(/⁄/g,'/');
+ if(s.length>80)return null;
+ const m=s.match(/^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:\s*\/\s*([+-]?\d+)|(%))?$/);
+ if(!m)return null;
+ const d=BigInt(m[3]||1)*(m[4]?100n:1n)*10n**BigInt((m[2].split('.')[1]||'').length);
+ return d?[BigInt(m[1]+m[2].replace('.','')),d]:null;
+}
+function reviewTask(id,hard,round){
+ const n=(hard?12:6)+round%8, k=1+round%3, base=hard?20:8;
+ const pair='X、Y 相互独立、同分布，且分布连续。';
+ switch(id){
+ case 'point':return ['零概率事件','X 在 [0,1] 上均匀分布。区间概率由长度决定。',
+   round%2?'求 P(X='+k+'/5)。':'求 P(X=0.5)。','0',
+   '单点长度为零，但它仍在样本空间里。密度 1 不等于单点概率。','P(X=x)=0'];
+ case 'area':return ['均匀分布的面积','X 在 [0,'+base+'] 上均匀分布。',
+   '计算 P('+k+' ≤ X ≤ '+(k+round%4+2)+')，填分数或等值小数。',
+   (round%4+2)+'/'+base,'先求区间长度，再除以整个支撑区间的长度。端点没有额外概率。','P(a≤X≤b)=(b−a)/'+base];
+ case 'pair':return ['次序与对称性',pair,round%2?'求 P(X < Y)。':'求 P(X > Y)。','1/2',
+   '交换 X、Y 不改变联合分布。连续且独立保证平局概率为零，剩余两种次序平分总概率。','2P(X>Y)+P(X=Y)=1'];
+ case 'chi':return ['卡方构造与自由度','独立标准正态变量的平方和服从卡方分布。',
+   '从正态总体独立抽取 '+n+' 个样本。用样本均值中心化后，残差平方和除以总体方差，自由度是多少？',String(n-1),
+   '残差的总和固定为 0。前 n−1 个确定后，最后一个随之确定。自由度描述独立方向的数目，与等可能取值数无关。','Σ(Xᵢ−X̄)²/σ² ∼ χ²(n−1)',0,n-1];
+ case 't':return ['t 统计量','正态总体方差未知，样本独立，S 使用分母 n−1。独立的标准正态 Z 和卡方变量 U 构成 T=Z/√(U/ν)。',
+   'n='+ (hard?16:9)+'，样本均值 '+(10+k)+'，S='+ (hard?8:3)+'。检验 μ₀=10，求 t 统计量。',hard?k+'/2':String(k),
+   '先用样本标准差除以 √n 得到标准误，再计算均值差相当于几个标准误。','T=(X̄−μ₀)/(S/√n)，ν=n−1',1,hard?15:8];
+ case 'f':return ['F 分布的两个自由度','U、V 独立，分别服从自由度为 '+n+'、'+(n+2)+' 的卡方分布。',
+   '若 U='+n*k+'、V='+2*(n+2)+'，计算 F= (U/'+n+') / (V/'+(n+2)+')。',k+'/2',
+   '分别除以各自的自由度再做比值，交换分子分母会改变统计量。','(U/m)/(V/n) ∼ F(m,n)',2,n,n+2];
+ case 'proof':return ['简答 · 核对独立性',pair,'若去掉独立性，还能断言 P(X>Y)=1/2 吗？请写出反例。',null,
+   '取 Y=X，X 在 [0,1] 上均匀分布。二者连续同分布，却总是相等。核对反例是否保留了题设其余假设。','P(X>Y)=0'];
+ }
+}
+function orderDiagram(){
+ const box=mk('div','rv-window'), square=mk('div','rv-square'), slider=mk('input'), out=mk('output');
+ slider.type='range';slider.min=0;slider.max=100;slider.value=50;
+ slider.setAttribute('aria-label','固定 X 的位置');
+ const cut=mk('span');square.append(cut);
+ function update(){
+   cut.style.left=slider.value+'%';
+   out.textContent='x = '+(slider.value/100).toFixed(2)+' 时，P(Y < x) = '+(slider.value/100).toFixed(2);
+ }
+ slider.oninput=update;update();
+ box.append(mk('strong',null,'示例 · X、Y 独立且均匀分布于 [0,1]'),
+   square,out,slider,mk('p','small','横轴 X，纵轴 Y。线下的绿色三角形表示 Y < X，占正方形一半。若令 Y=X，所有概率都集中在对角线上。'));
+ return box;
+}
+function reviewWindow(){
+ const box=mk('div','rv-window'), slider=mk('input'), band=mk('div','rv-band'), fill=mk('div'), out=mk('output');
+ slider.type='range';slider.min=0;slider.max=100;slider.value=40;
+ slider.setAttribute('aria-label','单位区间中的窗口宽度');
+ function update(){
+   fill.style.width=slider.value+'%';
+   out.textContent='P(|X−0.5| ≤ '+(slider.value/200).toFixed(3)+') = '+(slider.value/100).toFixed(2);
+ }
+ slider.oninput=update;update();band.append(fill);
+ box.append(mk('strong',null,'归一化实验 · X ∼ U[0,1]'),band,out,slider,mk('small',null,'向左拖到零，观察窗口面积。中心点仍在区间内。'));
+ return box;
+}
+let reviewing=false, review=null, reviewHistory=[];
+function reviewDiagnosis(id,a,expected){
+ const matches=x=>a[0]===BigInt(x)*a[1];
+ if(id==='point'&&matches(1))return '区分概率密度与单点概率';
+ if(id==='chi'&&matches(Number(expected)+1))return '检查估计均值占用的一个自由度';
+ if(id==='pair'&&matches(1))return '区分不相等与严格大于';
+ if(id==='area'&&a[0]>a[1]&&a[1]>0)return '概率不超过 1，检查是否除以总长度';
+ if(id==='t')return '检查标准误 S/√n';
+ if(id==='f')return '核对分子、分母的自由度和顺序';
+ return '核对公式与代入值';
+}
+const reviewKey='mathlab.review.v1';
+function reviewSetup(){
+ const box=$('review');
+ box.replaceChildren(mk('span','tag','PROBABILITY / 03'),mk('h2',null,'对话式复习 · 考试训练'),
+   mk('p',null,'概率论与数理统计 · 逐题练习，随时回到薄弱点。'));
+ function select(title,items){
+   const label=mk('label',null,title), el=mk('select');
+   for(const name of items)el.append(mk('option',null,name));
+   label.append(el);box.append(label);return el;
+ }
+ const stage=select('阶段',['复习','基础','模拟期末']), level=select('难度',['标准','进阶']);
+ box.append(lessonButton('开始训练',()=>beginReview(stage.selectedIndex,level.selectedIndex),true),
+   lessonButton('模拟期末 · 混合卷',()=>beginReview(2,level.selectedIndex)),
+   mk('p','small','基础先看图，复习按主题练，模拟卷混排计算和简答。进阶增加分母和标准误计算。导出前请先开始训练。'));
+}
+function beginReview(stage,level){
+ const order=stage===2?['t','point','f','area','pair','chi','proof']:['point','area','pair','chi','t','f','proof'];
+ review={stage,level,index:0,rows:order.map(id=>({id,round:0,wrong:0,status:'未练'}))};
+ reviewHistory=[];renderReview();
+}
+function openReview(){
+ if(busy)return;
+ setLearningMode(true);reviewing=true;
+ document.body.classList.add('reviewing');
+ $('reviewBtn').classList.add('active');$('reviewBtn').setAttribute('aria-pressed','true');
+ $('lessonModeBtn').classList.remove('active');$('lessonModeBtn').setAttribute('aria-pressed','false');
+ $('paperTitle').textContent='概率论 · 对话式复习';
+ if(review)renderReview();else reviewSetup();
+}
+function renderReview(){
+ const box=$('review'),{rows,index,stage,level}=review, row=rows[index];
+ const count=rows.filter(r=>r.status==='答对').length;
+ const title=['复习','基础','模拟期末'][stage]+' · '+(level?'进阶':'标准');
+ box.replaceChildren(mk('span','tag',title),mk('h2',null,row?'第 '+(index+1)+' / '+rows.length+' 题':'本轮复盘'));
+ const progress=mk('progress');progress.max=rows.length;progress.value=rows.filter(r=>r.status!=='未练'&&r.status!=='已跳过').length;
+ box.append(progress,mk('p','small','已作答 '+progress.value+' / '+rows.length+' · 客观题答对 '+count+' / 6 · 跳过和简答不计掌握'));
+ if(typeof EXPORTED_PAPER==='undefined'){
+   try{sessionStorage.setItem(reviewKey,JSON.stringify(review))}
+   catch{box.append(mk('p','small','浏览器未允许保存进度，刷新会重置。'))}
+ }
+ function go(i){review.index=i;reviewHistory=[];renderReview();window.scrollTo(0,0)}
+ function practice(i){
+   const r=rows[i];r.round++;r.status='未练';go(i);
+ }
+ const list=mk('details');list.open=!row;
+ list.append(mk('summary',null,'进度与错因 · 回顾薄弱点'));
+ rows.forEach((r,i)=>{
+   const [name,,,,reason]=reviewTask(r.id,level,r.round);
+   const line=mk('div','rv-line');
+   line.append(mk('span',null,name+' · '+r.status+' · 错 '+r.wrong+' 次'));
+   if(r.wrong)line.append(mk('p','small','复查要点：'+r.note+'。'+reason));
+   line.append(lessonButton('回顾第 '+(i+1)+' 题',()=>go(i)));list.append(line);
+ });
+ box.append(list);
+ if(!row){
+   const weak=rows.findIndex(r=>r.status==='需补练'||r.status==='已跳过'||r.status==='未练');
+   if(weak>=0)box.append(lessonButton('回到薄弱点',()=>rows[weak].status==='需补练'?practice(weak):go(weak),true));
+   box.append(lessonButton('重新选阶段',()=>{
+     review=null;reviewHistory=[];try{if(typeof EXPORTED_PAPER==='undefined')sessionStorage.removeItem(reviewKey)}catch{}
+     reviewSetup();
+   }));return;
+ }
+ const [name,context,prompt,answer,reason,formula,family,m,n]=reviewTask(row.id,level,row.round);
+ const task=mk('section','rv-task'), actions=mk('div'), feedback=mk('p'), help=mk('div','rv-help');
+ task.append(mk('h3',null,name),mk('p',null,context),mk('strong',null,prompt));
+ box.append(task,feedback,actions,help);
+ function explain(){
+   help.replaceChildren(mk('p',null,reason),mk('strong',null,formula));
+   if(family!==undefined)help.append(distributionWidget({family,df1:m,df2:n||6}));
+   else help.append(['pair','proof'].includes(row.id)?orderDiagram():reviewWindow());
+ }
+ if(stage===1&&answer!==null)explain();
+ if(row.status==='未练'||row.status==='已跳过'){
+   const field=mk(answer===null?'textarea':'input');
+   field.placeholder=answer===null?'写下推导，提交后对照要点自评':'整数、小数、分数或百分数';
+   field.maxLength=answer===null?1200:80;field.setAttribute('aria-label','本题答案');
+   const submit=lessonButton(answer===null?'对照要点':'提交答案',()=>{
+     if(!field.value.trim()){feedback.textContent='请先填写答案。';return}
+     if(answer===null)row.status='待自评 / 人工复核';
+     else{
+       const a=reviewRatio(field.value),b=reviewRatio(answer);
+       if(!a){feedback.textContent='请输入有效数字或分数，分母不能为零。';return}
+       if(a[0]*b[1]===b[0]*a[1])row.status='答对';
+       else{row.wrong++;row.note=reviewDiagnosis(row.id,a,answer);row.status='需补练'}
+     }
+     const text=field.value;renderReview();
+     $('review').querySelector('.rv-task').append(mk('p','rv-own','我的作答 · '+text));
+   },true);
+   if(answer!==null)field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)submit.click()};
+   task.append(field,submit,lessonButton('跳过',()=>{row.status='已跳过';go(index+1)}));
+ }else{
+   feedback.textContent=row.status+(row.status==='需补练'?' · '+row.note+'。参考值 '+answer:'');
+   if(row.status!=='已跳过')explain();
+   actions.append(lessonButton(index===rows.length-1?'查看复盘':'继续学习',()=>go(index+1),true));
+ }
+ if(row.status!=='未练'&&row.status!=='已跳过')actions.append(lessonButton(row.id==='proof'?'重写简答':'再练一道',()=>practice(index)));
+ actions.append(lessonButton('回顾一下',explain),lessonButton('查看进度',()=>go(rows.length)));
+ const chat=mk('div'), question=mk('input'), reply=mk('p');
+ question.setAttribute('aria-label','本题追问');question.placeholder='哪里没懂？输入追问…';question.maxLength=1000;
+ for(const h of reviewHistory)chat.append(mathElement('p',h.role==='user'?'rv-own':'',h.content));
+ const ask=lessonButton('发送追问',async()=>{
+   const message=question.value.trim();
+   if(!message)return;
+   if(!configured||typeof EXPORTED_PAPER!=='undefined'){
+     reply.textContent='自由追问需在工作台配置 API。已展开本题离线讲解。';explain();return;
+   }
+   const history=reviewHistory;
+   const timer=new AbortController(), timeout=setTimeout(()=>timer.abort(),60000);
+   ask.disabled=true;reply.textContent='正在请教助教…';
+   try{
+     const res=await fetch('/api/chat',{signal:timer.signal,method:'POST',headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({...providerConfig,subject:'math',question:{id:row.id,prompt:context+prompt,steps:[formula,reason]},history:history.slice(-8),message})});
+     const data=await res.json();
+     if(!res.ok||typeof data.answer!=='string'||!data.answer.trim())throw Error();
+     history.push({role:'user',content:message},{role:'assistant',content:data.answer});
+     chat.append(mk('p','rv-own',message),mathElement('p',null,data.answer));
+     reply.textContent='AI 回复请核对。';question.value='';
+   }catch{reply.textContent='追问失败，输入已保留。请检查模型配置或稍后重试。'}
+   finally{clearTimeout(timeout);ask.disabled=false}
+ });
+ question.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)ask.click()};
+ box.append(chat,question,ask,reply,mk('p','small','自由追问会向已配置的模型发送本题和当前追问对话，可能计费。离线可随时回顾。'));
+}
+
+$('reviewBtn').onclick=openReview;
+if(typeof EXPORTED_PAPER==='undefined'){
+ try{
+   const saved=JSON.parse(sessionStorage.getItem(reviewKey));
+   if(saved && [0,1,2].includes(saved.stage) && [0,1].includes(saved.level)
+     && Number.isInteger(saved.index) && saved.index>=0 && saved.index<=7
+     && Array.isArray(saved.rows) && saved.rows.length===7
+     && saved.rows.every(r=>Number.isSafeInteger(r.round)&&r.round>=0&&reviewTask(r.id,saved.level,r.round)))review=saved;
+ }catch{}
+}
 
 activateExported();
 </script></body></html>

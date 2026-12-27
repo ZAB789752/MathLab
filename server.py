@@ -106,15 +106,21 @@ def call_model(messages, max_tokens=6500, json_mode=False):
             def redirect_request(self,*args,**kwargs): return None
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=180) as response:
             data = json.loads(response.read(4 * 1024 * 1024))
+        if not isinstance(data, dict):
+            raise ValueError("模型响应格式错误，预期 JSON 对象。")
         providers.record_usage(data.get("usage"))
-        choice=data["choices"][0]
+        choices = data.get("choices")
+        if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+            raise ValueError("模型未返回有效候选答案（choices）。")
+        choice = choices[0]
         if choice.get("finish_reason")=="length":raise ValueError("模型输出达到长度限制，请缩小解析批次。")
-        out = choice["message"]["content"]
+        message = choice.get("message")
+        out = message.get("content") if isinstance(message, dict) else None
         if not isinstance(out, str) or not out.strip():
             raise ValueError("模型未返回有效文本。")
         return out
     except urllib.error.HTTPError as e:
-        raise ValueError(f"模型 API 返回 HTTP {e.code}；请检查模型名称、密钥、余额及接口地址。") from None
+        raise providers.ModelHTTPError(e.code) from None
     except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError):
         raise ValueError("模型请求失败或格式不兼容，请检查连接和配置。") from None
 
@@ -251,7 +257,7 @@ def extract_document(name,data,use_vision=False):
             if use_vision:
                 pix=page.get_pixmap(matrix=fitz.Matrix(1.35,1.35),alpha=False)
                 value=vision_read(pix.tobytes("png"),"image/png", f"请转录试卷第 {i+1} 页。")
-            elif len(value)<10:
+            elif len(value)<10 and not split_questions(value):
                 warnings.append(f"第 {i+1} 页没有可用文字层，未解析；需要视觉识别。")
                 continue
             # Retain PDF reading order, remove conventional footer lines before splitting.
@@ -341,6 +347,12 @@ def enrich(questions,subject="math"):
         except ValueError as e:
             warnings.append(f"题号 {batch[0]['number']}–{batch[-1]['number']}：{e}")
             processed.extend(batch)
+            if isinstance(e, providers.ModelHTTPError) and e.stop_batches:
+                remaining = questions[start+len(batch):]
+                if remaining:
+                    warnings.append(f"已停止调用模型，题号 {remaining[0]['number']}–{remaining[-1]['number']} 未尝试解析，已保留原题。")
+                    processed.extend(remaining)
+                break
     return processed,warnings
 
 def sample_data(subject="math"):
@@ -367,6 +379,10 @@ def independent_probability(q):
         reason = "条件矛盾，交集概率不能超过 P(A)。"
     elif Decimal(a) == 0:
         reason = "信息不足，P(A) 为零，无法相除。"
+    elif Decimal(a) == 1:
+        return dict(q, title="概率为 1 的事件", status="verified", answer=both,
+                    steps=["P(Aᶜ)=0，所以 P(Aᶜ∩B)=0。",
+                           f"P(B)=P(A∩B)+P(Aᶜ∩B)={both}。"], numeric=True)
     elif not independent:
         reason = "信息不足，未给出独立性，不能直接使用乘法公式反求。"
     else:

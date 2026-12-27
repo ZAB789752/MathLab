@@ -3,6 +3,7 @@ from pathlib import Path
 from io import BytesIO
 import base64, json, math, re, shutil, tempfile, subprocess
 import fitz
+from providers import ModelHTTPError
 from PIL import Image, ImageOps
 
 MAX_VIEWS=25
@@ -87,6 +88,11 @@ def analyze(name,data,subject,call_model,parse_json,base_question,validated_answ
     views=image_views(name,data,page_range)
     n=len(views); questions={}; warnings=['多模态直接解题；原题识别、推导和组件仍待人工核对。可打开原卷图像对照。']; expected=set()
     plan=list(batches(n)); attempted=0; failed=[]
+    unattempted = []
+
+    def sources(first, last):
+        return "、".join(view["label"] for view in views[first-1:last])
+
     for first,last in plan:
         attempted+=1
         low=max(1,first-1); high=min(n,last+1)
@@ -117,10 +123,17 @@ def analyze(name,data,subject,call_model,parse_json,base_question,validated_answ
                     warnings.append(f'第 {identifier} 题存在不清晰或缺失条件，保留原题但未生成解答。')
                 questions[identifier]=q
         except ValueError as e:
-            if not questions:raise ValueError(f'图像 {first}–{last} 解析失败：{e}') from None
-            warnings.append(f'图像 {first}–{last} 解析失败：{e}；保留已完成的其他题目。');failed.append([first,last])
-            # Authentication/provider errors should not trigger further paid calls.
-            if 'HTTP 401' in str(e) or 'HTTP 403' in str(e) or 'HTTP 402' in str(e) or 'HTTP 429' in str(e):break
+            failure = f"图像 {first}–{last}（{sources(first, last)}）解析失败：{str(e).rstrip('。')}"
+            if not questions or (isinstance(e, ModelHTTPError) and e.stop_batches):
+                unattempted = [list(pair) for pair in plan[attempted:]]
+                if unattempted:
+                    failure += f"；未尝试解析：{sources(last+1, n)}"
+                if not questions:
+                    raise ValueError(failure + "。") from None
+            warnings.append(failure + "；保留已完成的其他题目。")
+            failed.append([first, last])
+            if unattempted:
+                break
     if not questions:raise ValueError('模型未识别到有效题目，请核对文件。')
     qs=sorted(questions.values(),key=lambda q:int(q['number']))
     numbers=[int(q['number']) for q in qs]
@@ -128,4 +141,4 @@ def analyze(name,data,subject,call_model,parse_json,base_question,validated_answ
     if numbers[0]!=1 and expected:warnings.append('卷面已报告主问题总数，但题号未从 1 开始，请核对。')
     if len(expected)==1 and len(qs)!=next(iter(expected)):warnings.append(f'卷面报告 {next(iter(expected))} 题，实际返回 {len(qs)} 题，请核对。')
     if len(expected)>1:warnings.append('不同批次返回的主问题总数不一致，请核对。')
-    return {'title':Path(name).stem,'subject':subject,'questions':qs,'warnings':list(dict.fromkeys(warnings)),'source_pages':{str(i):v for i,v in enumerate(views,1)},'analysis_mode':'multimodal_direct','batch_count':attempted,'planned_batches':len(plan),'failed_ranges':failed}
+    return {'title':Path(name).stem,'subject':subject,'questions':qs,'warnings':list(dict.fromkeys(warnings)),'source_pages':{str(i):v for i,v in enumerate(views,1)},'analysis_mode':'multimodal_direct','batch_count':attempted,'planned_batches':len(plan),'failed_ranges':failed,'unattempted_ranges':unattempted}
